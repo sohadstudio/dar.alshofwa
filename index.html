@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Primary Meta & SEO -->
-    <title>TanyaHukum AI — Asisten Diskusi Hukum &amp; Fikih Santri</title>
+    <title>Dar Al-Shofwa — Asisten Diskusi Hukum &amp; Fikih Santri</title>
     <meta name="description" content="Asisten diskusi hukum Islam, fikih ibadah, muamalah, munakahat, bahtsul masa'il, dan hukum negara untuk santri lengkap dengan rujukan kitab kuning dan bank ibarat lokal.">
-    <meta name="keywords" content="TanyaHukum AI, AI santri, fikih, bahtsul masail, kitab kuning, ibarat kitab, hukum islam, qawaid fiqhiyyah">
-    <meta name="author" content="TanyaHukum AI">
+    <meta name="keywords" content="Dar Al-Shofwa, AI santri, fikih, bahtsul masail, kitab kuning, ibarat kitab, hukum islam, qawaid fiqhiyyah">
+    <meta name="author" content="Dar Al-Shofwa">
     <meta name="robots" content="index, follow">
 
     <!-- Open Graph / WhatsApp / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="TanyaHukum AI — Asisten Diskusi Hukum &amp; Fikih Santri">
+    <meta property="og:title" content="Dar Al-Shofwa — Asisten Diskusi Hukum &amp; Fikih Santri">
     <meta property="og:description" content="Diskusi hukum Islam &amp; fikih terstruktur lengkap dengan Status Hukum, Inti Jawaban, Dalil &amp; Ibarat Kitab Kuning, serta Bank Ibarat lokal.">
     <meta property="og:locale" content="id_ID">
 
@@ -118,6 +118,21 @@
             40% { transform: scale(1); opacity: 1; }
         }
 
+        /* Processing Pill Animation */
+        .processing-pill {
+            box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.28), 0 4px 18px rgba(16, 185, 129, 0.14);
+        }
+        .dark .processing-pill {
+            box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35), 0 4px 20px rgba(16, 185, 129, 0.18);
+        }
+        .spin-slow {
+            animation: spinSlow 1.4s linear infinite;
+        }
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
         /* Print / PDF Styles */
         @media print {
             @page {
@@ -166,7 +181,7 @@
                         <i class="fa-solid fa-scale-balanced text-xs"></i>
                     </div>
                     <div>
-                        <h1 class="text-sm font-semibold tracking-tight leading-none">TanyaHukum AI</h1>
+                        <h1 class="text-sm font-semibold tracking-tight leading-none">Dar Al-Shofwa</h1>
                         <p class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-1 leading-none font-mono">Fikih &amp; Hukum</p>
                     </div>
                 </div>
@@ -300,7 +315,7 @@
             <!-- PRINT-ONLY A4 HEADER -->
             <div id="printHeader" class="hidden max-w-3xl w-full mx-auto mb-6 pb-4 border-b-2 border-neutral-800">
                 <div class="flex items-center justify-between text-[11px] font-mono text-neutral-500 mb-3">
-                    <span>TanyaHukum AI</span>
+                    <span>Dar Al-Shofwa</span>
                     <span id="printDate"></span>
                 </div>
                 <p class="arabic-title text-2xl text-center mb-2">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
@@ -452,7 +467,6 @@
         const BANK_KEY = 'tanyahukum_bank_ibarat_v1';
         const SYAMILAH_URL_KEY = 'tanyahukum_syamilah_url';
         const DEFAULT_SYAMILAH_URL = 'https://script.google.com/macros/s/AKfycbwLuTa0sI34v1G6c8WxA4BxQ45yeutYbpGtJeEGTxHB9UWi-h1hLctLXPoGcc4L5nwv7A/exec';
-
         // 3 Data Awal (Seed Database) Bank Ibarat Lokal
         const SEED_IBARAT = [
             {
@@ -689,11 +703,11 @@
             const headerHtml = `
                 <div style="border-bottom: 2px solid #111111; padding-bottom: 12px; margin-bottom: 18px;">
                     <div style="display:flex; justify-content:space-between; font-size:10px; color:#6b7280; margin-bottom:8px;">
-                        <span>TanyaHukum AI</span>
+                        <span>Dar Al-Shofwa</span>
                         <span>${dateStr}</span>
                     </div>
                     <p style="font-family:'Amiri', serif; font-size:22px; text-align:center; margin:0 0 6px 0; direction:rtl; color:#010101;">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
-                    <h1 style="font-size:16px; font-weight:700; text-align:center; margin:0; color:#010101;">${escapeHtml(session.title || 'Diskusi TanyaHukum AI')}</h1>
+                    <h1 style="font-size:16px; font-weight:700; text-align:center; margin:0; color:#010101;">${escapeHtml(session.title || 'Diskusi Dar Al-Shofwa')}</h1>
                     <p style="font-size:11px; text-align:center; color:#6b7280; margin:4px 0 0 0;">Dokumen Jawaban &amp; Rujukan Kitab Kuning</p>
                 </div>
             `;
@@ -722,6 +736,7 @@
             overlay.appendChild(container);
             document.body.appendChild(overlay);
 
+            // Tunggu font & layout benar-benar selesai dirender
             if (document.fonts && document.fonts.ready) {
                 try { await document.fonts.ready; } catch (e) {}
             }
@@ -1013,7 +1028,7 @@
         // Print A4 PDF Helper
         window.printSessionA4 = function() {
             const session = sessions.find(s => s.id === activeSessionId);
-            if (printTitle) printTitle.textContent = session ? session.title : 'Diskusi TanyaHukum AI';
+            if (printTitle) printTitle.textContent = session ? session.title : 'Diskusi Dar Al-Shofwa';
             if (printDate) {
                 printDate.textContent = new Date().toLocaleDateString('id-ID', {
                     day: 'numeric',
@@ -1178,7 +1193,7 @@
                         openRenameModal(id);
                     } else if (action === 'share') {
                         const summary = (session.messages || [])
-                            .map(m => `${m.role === 'user' ? 'Pertanyaan' : 'TanyaHukum AI'}:\n${m.text}`)
+                            .map(m => `${m.role === 'user' ? 'Pertanyaan' : 'Dar Al-Shofwa'}:\n${m.text}`)
                             .join('\n\n---\n\n');
                         copyText(`Diskusi: ${session.title}\n\n${summary}`, 'Ringkasan diskusi disalin');
                         renderHistoryList(searchHistoryInput.value);
@@ -1199,9 +1214,10 @@
         }
 
         // Format AI Response into Interactive UI
-        function formatAIResponse(rawText, uniqueMsgId) {
+        function formatAIResponse(rawText, uniqueMsgId, meta = null) {
             const uid = uniqueMsgId || ('u' + Date.now() + Math.floor(Math.random() * 10000));
 
+            // 1. Parse [DALIL]...[/DALIL]
             const dalilRegex = /\[DALIL\]([\s\S]*?)\[\/DALIL\]/gi;
             const dalils = [];
             let textClean = rawText.replace(dalilRegex, (match, content) => {
@@ -1218,6 +1234,7 @@
                 return '';
             });
 
+            // 2. Parse [REFERENSI_TAMBAHAN]...[/REFERENSI_TAMBAHAN]
             const refTambahanRegex = /\[REFERENSI_TAMBAHAN\]([\s\S]*?)\[\/REFERENSI_TAMBAHAN\]/i;
             let extraRefs = [];
             textClean = textClean.replace(refTambahanRegex, (match, content) => {
@@ -1228,6 +1245,7 @@
                 return '';
             });
 
+            // 3. Parse STATUS_HUKUM & INTI_JAWABAN
             let statusHukum = '';
             let intiJawaban = textClean.trim();
 
@@ -1239,6 +1257,7 @@
 
             let html = '';
 
+            // A. Top Accordion Pill
             if (dalils.length > 0) {
                 const dropId = `rujukan-drop-${uid}`;
                 const chevId = `rujukan-chev-${uid}`;
@@ -1249,13 +1268,24 @@
                     </div>
                 `).join('');
 
+                const shamelaBadgeHtml = (meta && meta.shamelaUrl)
+                    ? `<a href="${escapeAttr(meta.shamelaUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-[11px] font-medium hover:underline">
+                        <i class="fa-solid fa-globe text-[10px]"></i> Cek hasil di shamela.ws
+                       </a>`
+                    : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-neutral-100 dark:bg-neutral-800 border border-hairline dark:border-neutral-700 text-neutral-500 dark:text-neutral-400 text-[11px] font-medium">
+                        <i class="fa-solid fa-book-bookmark text-[10px]"></i> Bank Ibarat + AI
+                       </span>`;
+
                 html += `
-                    <div class="mb-4 no-print">
-                        <button type="button" onclick="toggleAccordion('${dropId}', '${chevId}')" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200/80 dark:hover:bg-neutral-700 border border-hairline dark:border-neutral-700 text-xs font-medium transition-colors">
-                            <i class="fa-solid fa-circle-check text-[11px]"></i>
-                            <span>✓ Rujukan selesai &mdash; ${dalils.length} rujukan ditemukan</span>
-                            <i id="${chevId}" class="fa-solid fa-chevron-down text-[9px] text-neutral-500 transition-transform duration-200"></i>
-                        </button>
+                    <div class="mb-4 no-print space-y-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="toggleAccordion('${dropId}', '${chevId}')" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200/80 dark:hover:bg-neutral-700 border border-hairline dark:border-neutral-700 text-xs font-medium transition-colors">
+                                <i class="fa-solid fa-circle-check text-[11px]"></i>
+                                <span>✓ Rujukan selesai &mdash; ${dalils.length} rujukan ditemukan</span>
+                                <i id="${chevId}" class="fa-solid fa-chevron-down text-[9px] text-neutral-500 transition-transform duration-200"></i>
+                            </button>
+                            ${shamelaBadgeHtml}
+                        </div>
                         <div id="${dropId}" class="hidden mt-2 rounded-xl border border-hairline dark:border-neutral-700 bg-paper dark:bg-neutral-900 shadow-sm overflow-hidden max-w-md">
                             <div class="px-3.5 py-2 bg-canvas dark:bg-neutral-800/70 border-b border-hairline dark:border-neutral-700 font-mono text-[10px] uppercase tracking-wider text-neutral-500">
                                 Daftar Rujukan Kitab (${dalils.length})
@@ -1266,6 +1296,7 @@
                 `;
             }
 
+            // B. STATUS HUKUM
             if (statusHukum) {
                 html += `
                     <div class="mb-4">
@@ -1275,6 +1306,7 @@
                 `;
             }
 
+            // C. INTI JAWABAN
             if (intiJawaban) {
                 html += `
                     <div class="mb-4">
@@ -1284,9 +1316,11 @@
                 `;
             }
 
+            // D. Dalil Cards
             if (dalils.length > 0) {
                 html += `<div class="space-y-4 my-4">`;
                 dalils.forEach(d => {
+                    const shamelaQueryUrl = 'https://shamela.ws/search?q=' + encodeURIComponent(d.kitab || '');
                     html += `
                         <div class="kitab-card rounded-xl border border-hairline dark:border-neutral-700 bg-canvas/50 dark:bg-neutral-800/40 overflow-hidden"
                              data-kitab="${escapeAttr(d.kitab)}"
@@ -1316,6 +1350,9 @@
                                             <i class="fa-solid fa-pen-nib text-[10px]"></i> Tarkib
                                         </button>
                                     ` : ''}
+                                    <a href="${escapeAttr(shamelaQueryUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[11px] font-medium bg-paper dark:bg-neutral-900 border border-hairline dark:border-neutral-700 hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400 px-2.5 py-1.5 rounded-lg transition-colors">
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> Cek Shamela
+                                    </a>
                                     <button type="button" onclick="copyIbarat(this)" class="inline-flex items-center gap-1.5 text-[11px] font-medium bg-paper dark:bg-neutral-900 border border-hairline dark:border-neutral-700 hover:border-neutral-400 px-2.5 py-1.5 rounded-lg transition-colors">
                                         <i class="fa-regular fa-copy text-[10px]"></i> Salin Ibarat
                                     </button>
@@ -1327,6 +1364,7 @@
                 html += `</div>`;
             }
 
+            // E. Bottom Action Bar
             html += `
                 <div class="flex flex-wrap items-center gap-2 pt-3 mt-3 border-t border-hairline dark:border-neutral-800 no-print">
                     <button type="button" onclick="downloadSessionPDF(this)" class="inline-flex items-center gap-1.5 text-[11px] font-medium bg-canvas dark:bg-neutral-800 hover:bg-neutral-200/70 dark:hover:bg-neutral-700 border border-hairline dark:border-neutral-700 px-3 py-1.5 rounded-lg transition-colors">
@@ -1341,6 +1379,7 @@
                 </div>
             `;
 
+            // F. Collapsible "Catatan Dalil"
             if (dalils.length > 0) {
                 const catatanId = `catatan-dalil-${uid}`;
                 const catatanChevId = `catatan-chev-${uid}`;
@@ -1368,6 +1407,7 @@
                 `;
             }
 
+            // G. Collapsible "Referensi Tambahan"
             if (extraRefs.length > 0) {
                 const extraId = `extra-ref-${uid}`;
                 const extraChevId = `extra-chev-${uid}`;
@@ -1398,7 +1438,7 @@
             return html;
         }
 
-        function appendMessageElement(role, text, msgId = null) {
+        function appendMessageElement(role, text, msgId = null, meta = null) {
             const row = document.createElement('div');
             row.className = `flex w-full ${role === 'user' ? 'justify-end' : 'justify-start'}`;
 
@@ -1415,7 +1455,7 @@
                         </div>
                         <div class="flex-1 min-w-0">
                             <div id="${id}" class="bg-paper dark:bg-neutral-900 border border-hairline dark:border-neutral-800 rounded-2xl rounded-tl-sm px-5 py-4 shadow-xs">
-                                ${formatAIResponse(text, id)}
+                                ${formatAIResponse(text, id, meta)}
                             </div>
                         </div>
                     </div>
@@ -1434,31 +1474,77 @@
             emptyState.classList.add('hidden');
             messagesList.classList.remove('hidden');
             messagesList.innerHTML = '';
-            messages.forEach(m => appendMessageElement(m.role, m.text));
+            messages.forEach(m => appendMessageElement(m.role, m.text, null, m.meta || null));
             chatScrollArea.scrollTop = chatScrollArea.scrollHeight;
         }
 
-        function appendLoadingIndicator() {
+        function appendLoadingIndicator(mode = 'Umum') {
             const row = document.createElement('div');
             row.id = 'loadingIndicator';
             row.className = 'flex w-full justify-start';
+
+            const stageMap = {
+                "Umum": "Router Bidang Syari'at",
+                "Fikih Ibadah": "Analisis Fikih Ibadah",
+                "Muamalah": "Analisis Akad & Muamalah",
+                "Munakahat": "Analisis Fikih Munakahat",
+                "Bahtsul Masa'il": "Taqrir Bahtsul Masa'il",
+                "Hukum Negara": "Komparasi Hukum Positif"
+            };
+            const stageText = stageMap[mode] || "Router Bidang Syari'at";
+
             row.innerHTML = `
-                <div class="flex gap-3 items-start">
-                    <div class="w-7 h-7 rounded-lg bg-paper dark:bg-neutral-900 border border-hairline dark:border-neutral-800 flex items-center justify-center shrink-0 mt-0.5">
-                        <i class="fa-solid fa-scale-balanced text-[11px]"></i>
+                <div class="inline-flex items-center gap-3 px-4 py-2.5 rounded-full bg-white dark:bg-neutral-900 border border-emerald-200 dark:border-emerald-800/80 processing-pill">
+                    <div class="w-6 h-6 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5 spin-slow text-emerald-600 dark:text-emerald-400" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="4" r="1.9" opacity="0.25"/>
+                            <circle cx="16.9" cy="6.1" r="2.1" opacity="0.45"/>
+                            <circle cx="19.5" cy="11" r="2.2" opacity="0.7"/>
+                            <circle cx="17.8" cy="16.4" r="2.3" opacity="0.9"/>
+                            <circle cx="12.8" cy="19.5" r="2.4" opacity="1"/>
+                        </svg>
                     </div>
-                    <div class="bg-paper dark:bg-neutral-900 border border-hairline dark:border-neutral-800 rounded-2xl rounded-tl-sm px-4 py-3 flex items-center gap-1.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-ink dark:bg-neutral-100 typing-dot"></span>
-                        <span class="w-1.5 h-1.5 rounded-full bg-ink dark:bg-neutral-100 typing-dot"></span>
-                        <span class="w-1.5 h-1.5 rounded-full bg-ink dark:bg-neutral-100 typing-dot"></span>
-                        <span class="text-xs text-neutral-500 ml-1.5">Mencari rujukan &amp; menyusun jawaban...</span>
-                    </div>
+                    <span id="loadingStageText" class="text-xs sm:text-[13px] font-semibold text-emerald-800 dark:text-emerald-300 tracking-tight">
+                        Menjalankan: ${escapeHtml(stageText)}
+                    </span>
+                    <span id="loadingTimer" class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300">
+                        0.0s
+                    </span>
                 </div>
             `;
             messagesList.appendChild(row);
             chatScrollArea.scrollTop = chatScrollArea.scrollHeight;
+
+            // Update composer placeholder & tombol saat memproses
+            userInput.placeholder = 'Sedang memproses pembahasan... mohon tunggu';
+            userInput.disabled = true;
+            sendBtn.innerHTML = `<i class="fa-regular fa-square text-[11px]"></i>`;
+
+            const startedAt = Date.now();
+            if (window._loadingTimerInterval) clearInterval(window._loadingTimerInterval);
+            window._loadingTimerInterval = setInterval(() => {
+                const timerEl = document.getElementById('loadingTimer');
+                if (!timerEl) {
+                    clearInterval(window._loadingTimerInterval);
+                    return;
+                }
+                const elapsed = ((Date.now() - startedAt) / 1000).toFixed(1);
+                timerEl.textContent = `${elapsed}s`;
+            }, 100);
         }
 
+        function removeLoadingIndicator() {
+            if (window._loadingTimerInterval) {
+                clearInterval(window._loadingTimerInterval);
+                window._loadingTimerInterval = null;
+            }
+            document.getElementById('loadingIndicator')?.remove();
+            userInput.placeholder = 'Ketik pertanyaan hukum atau fikih...';
+            userInput.disabled = false;
+            sendBtn.innerHTML = `<i class="fa-solid fa-arrow-up text-sm"></i>`;
+        }
+
+        // Handle Form Submit
         function buildSystemInstruction(mode, style, localContextText) {
             const focusRules = {
                 "Umum": "Sajikan jawaban seimbang dengan bahasa santun dan mudah dipahami lintas topik hukum Islam maupun konteks umum.",
@@ -1479,7 +1565,7 @@
 - Sertakan cukup 1 blok [DALIL] yang paling utama dan relevan.
 - Tidak perlu menambahkan [REFERENSI_TAMBAHAN] kecuali benar-benar penting.`;
 
-            return `Kamu adalah TanyaHukum AI, asisten ilmiah yang santun, tawadhu', dan objektif untuk membantu santri dan masyarakat umum mendiskusikan hukum Islam (fikih/bahtsul masa'il) dan hukum negara.
+            return `Kamu adalah Dar Al-Shofwa, asisten ilmiah yang santun, tawadhu', dan objektif untuk membantu santri dan masyarakat umum mendiskusikan hukum Islam (fikih/bahtsul masa'il) dan hukum negara.
 
 Fokus aktif: ${mode}
 Panduan fokus: ${focusRules[mode] || focusRules["Umum"]}
@@ -1539,7 +1625,7 @@ TERJEMAH: [Arti bahasa Indonesia]
             userInput.value = '';
             isGenerating = true;
             updateInputUI();
-            appendLoadingIndicator();
+            appendLoadingIndicator(mode);
 
             // Cek kecocokan Bank Ibarat Lokal
             const matchedIbarat = findRelevantIbarat(prompt);
@@ -1551,8 +1637,9 @@ TERJEMAH: [Arti bahasa Indonesia]
                     ).join('\n');
             }
 
-            // Opsional: Ambil rujukan live dari shamela.ws via Google Apps Script
+            // Cek tautan pencarian shamela.ws via Google Apps Script (tanpa menyuntikkan teks menu mentah)
             const syamilahUrl = getSyamilahUrl();
+            let shamelaMeta = null;
             if (syamilahUrl && syamilahUrl.startsWith('http')) {
                 try {
                     const sRes = await fetch(syamilahUrl, {
@@ -1561,12 +1648,15 @@ TERJEMAH: [Arti bahasa Indonesia]
                         body: JSON.stringify({ query: prompt })
                     });
                     const sData = await sRes.json();
-                    const shamelaText = sData?.snippet || sData?.answer || '';
-                    if (sData && sData.ok && shamelaText) {
-                        localContextText += `\n\nKONTEKS REFERENSI LIVE DARI MAKTABAH SYAMILAH (${sData.source_url || 'https://shamela.ws/'}):\n${shamelaText}`;
+                    if (sData && sData.ok) {
+                        shamelaMeta = {
+                            shamelaUrl: sData.source_url || ('https://shamela.ws/search?q=' + encodeURIComponent(prompt))
+                        };
                     }
                 } catch (e) {
-                    // Jika endpoint Syamilah gagal/timeout, lanjut memakai Gemini + Bank Ibarat lokal
+                    shamelaMeta = {
+                        shamelaUrl: 'https://shamela.ws/search?q=' + encodeURIComponent(prompt)
+                    };
                 }
             }
 
@@ -1587,23 +1677,24 @@ TERJEMAH: [Arti bahasa Indonesia]
                     body: JSON.stringify({
                         contents: apiContents,
                         systemInstruction: { parts: [{ text: systemPrompt }] },
+                        tools: [{ google_search: {} }],
                         generationConfig: generationConfig
                     })
                 });
 
                 const data = await response.json();
-                document.getElementById('loadingIndicator')?.remove();
+                removeLoadingIndicator();
 
                 const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
                 if (reply) {
-                    session.messages.push({ role: 'model', text: reply });
+                    session.messages.push({ role: 'model', text: reply, meta: shamelaMeta });
                     saveJSON(STORAGE_KEY, sessions);
-                    appendMessageElement('model', reply);
+                    appendMessageElement('model', reply, null, shamelaMeta);
                 } else {
                     appendMessageElement('model', 'Maaf, saya belum dapat memberikan jawaban saat ini. Silakan coba beberapa saat lagi.');
                 }
             } catch (err) {
-                document.getElementById('loadingIndicator')?.remove();
+                removeLoadingIndicator();
                 appendMessageElement('model', 'Terjadi kendala koneksi ke layanan AI. Mohon periksa jaringan Anda lalu coba kembali.');
             } finally {
                 isGenerating = false;
