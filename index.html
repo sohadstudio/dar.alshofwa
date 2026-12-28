@@ -1671,21 +1671,40 @@ TERJEMAH: [Arti bahasa Indonesia]
             }));
 
             try {
-                const response = await fetch(apiUrl, {
+                const payload = {
+                    contents: apiContents,
+                    systemInstruction: { parts: [{ text: systemPrompt }] },
+                    generationConfig: generationConfig
+                };
+
+                // Coba dengan google_search grounding terlebih dahulu, lalu fallback tanpa tools jika ditolak
+                let response = await fetch(apiUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        contents: apiContents,
-                        systemInstruction: { parts: [{ text: systemPrompt }] },
-                        tools: [{ google_search: {} }],
-                        generationConfig: generationConfig
-                    })
+                    body: JSON.stringify({ ...payload, tools: [{ google_search: {} }] })
                 });
 
-                const data = await response.json();
+                let data = await response.json();
+                if (!response.ok && data?.error) {
+                    response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    data = await response.json();
+                }
+
                 removeLoadingIndicator();
 
-                const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (!response.ok || data?.error) {
+                    const errMsg = data?.error?.message || `HTTP ${response.status}`;
+                    appendMessageElement('model', `Gagal memanggil Gemini API: ${errMsg}. Pastikan API key/proxy aktif di runtime.`);
+                    return;
+                }
+
+                const parts = data?.candidates?.[0]?.content?.parts || [];
+                const reply = parts.map(p => p.text || '').join('\n').trim();
+
                 if (reply) {
                     session.messages.push({ role: 'model', text: reply, meta: shamelaMeta });
                     saveJSON(STORAGE_KEY, sessions);
