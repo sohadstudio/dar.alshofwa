@@ -1,1 +1,1621 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <!-- Primary Meta & SEO -->
+    <title>TanyaHukum AI — Asisten Diskusi Hukum &amp; Fikih Santri</title>
+    <meta name="description" content="Asisten diskusi hukum Islam, fikih ibadah, muamalah, munakahat, bahtsul masa'il, dan hukum negara untuk santri lengkap dengan rujukan kitab kuning dan bank ibarat lokal.">
+    <meta name="keywords" content="TanyaHukum AI, AI santri, fikih, bahtsul masail, kitab kuning, ibarat kitab, hukum islam, qawaid fiqhiyyah">
+    <meta name="author" content="TanyaHukum AI">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / WhatsApp / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="TanyaHukum AI — Asisten Diskusi Hukum &amp; Fikih Santri">
+    <meta property="og:description" content="Diskusi hukum Islam &amp; fikih terstruktur lengkap dengan Status Hukum, Inti Jawaban, Dalil &amp; Ibarat Kitab Kuning, serta Bank Ibarat lokal.">
+    <meta property="og:locale" content="id_ID">
+
+    <!-- Theme Initialization Script (Anti-Flicker) -->
+    <script>
+        (function() {
+            try {
+                var savedTheme = localStorage.getItem('tanyahukum_theme');
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Geist', 'sans-serif'],
+                        mono: ['Geist Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                        arabic: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        ink: '#010101',
+                        paper: '#fefefe',
+                        canvas: '#f8f9fa',
+                        hairline: '#e5e7eb',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Geist, Geist Mono & Amiri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Geist+Mono:wght@400;500;600&family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Marked.js for Markdown Rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- html2pdf.js for Direct PDF Download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        .arabic-ibarat {
+            font-family: 'Amiri', serif;
+            direction: rtl;
+            text-align: right;
+            font-size: 1.45rem;
+            line-height: 2.25;
+        }
+
+        .arabic-title {
+            font-family: 'Amiri', serif;
+            direction: rtl;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 9999px; }
+        .dark ::-webkit-scrollbar-thumb { background: #3f3f46; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+
+        /* Editorial Markdown Styling */
+        .markdown-body {
+            font-size: 0.9375rem;
+            line-height: 1.75;
+        }
+        .markdown-body p { margin-bottom: 0.8rem; }
+        .markdown-body p:last-child { margin-bottom: 0; }
+        .markdown-body ul, .markdown-body ol {
+            margin: 0.45rem 0 0.8rem 1.35rem;
+        }
+        .markdown-body ul { list-style-type: disc; }
+        .markdown-body ol { list-style-type: decimal; }
+        .markdown-body li { margin-bottom: 0.3rem; }
+        .markdown-body strong { font-weight: 600; }
+        .markdown-body blockquote {
+            border-left: 2px solid currentColor;
+            padding: 0.4rem 0.9rem;
+            margin: 0.8rem 0;
+            opacity: 0.85;
+        }
+
+        /* Typing Pulse */
+        .typing-dot {
+            animation: pulseDot 1.3s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.28s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.14s; }
+        @keyframes pulseDot {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.35; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Print / PDF Styles */
+        @media print {
+            @page {
+                size: A4;
+                margin: 16mm 14mm;
+            }
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                height: auto !important;
+                overflow: visible !important;
+            }
+            aside, header, #composerArea, #sidebarOverlay, #bankIbaratModal, #renameModal, #syamilahModal, #toast, .no-print {
+                display: none !important;
+            }
+            #printHeader {
+                display: block !important;
+            }
+            #chatScrollArea {
+                overflow: visible !important;
+                padding: 0 !important;
+            }
+            .kitab-card, .dalil-translation {
+                display: block !important;
+                break-inside: avoid;
+                border-color: #d1d5db !important;
+                background: #ffffff !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-canvas dark:bg-neutral-950 text-ink dark:text-neutral-100 h-screen flex overflow-hidden font-sans antialiased transition-colors duration-200">
+
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebarOverlay" class="fixed inset-0 bg-black/40 backdrop-blur-[1px] z-30 hidden lg:hidden transition-opacity"></div>
+
+    <!-- SIDEBAR (Left, Collapsible) -->
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-[272px] bg-paper dark:bg-neutral-900 border-r border-hairline dark:border-neutral-800 flex flex-col justify-between transition-transform duration-300 -translate-x-full lg:translate-x-0 shrink-0">
+        
+        <!-- Top Section -->
+        <div class="p-4 flex flex-col gap-3.5 overflow-hidden flex-1">
+            <!-- Brand Header -->
+            <div class="flex items-center justify-between px-1">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-ink dark:bg-neutral-100 text-paper dark:text-ink flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-scale-balanced text-xs"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-sm font-semibold tracking-tight leading-none">TanyaHukum AI</h1>
+                        <p class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-1 leading-none font-mono">Fikih &amp; Hukum</p>
+                    </div>
+                </div>
+                <button id="closeSidebarBtn" type="button" title="Tutup Sidebar" class="w-7 h-7 rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-500 flex items-center justify-center transition-colors lg:hidden">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="space-y-2">
+                <button id="newChatBtn" type="button" class="w-full flex items-center justify-center gap-2 bg-ink dark:bg-neutral-100 hover:bg-neutral-800 dark:hover:bg-neutral-200 text-paper dark:text-ink text-sm font-medium py-2.5 px-4 rounded-xl transition-colors">
+                    <i class="fa-solid fa-plus text-xs"></i>
+                    <span>Diskusi Baru</span>
+                </button>
+                <button id="openBankBtn" type="button" class="w-full flex items-center justify-between gap-2 bg-canvas dark:bg-neutral-800/70 hover:bg-neutral-200/70 dark:hover:bg-neutral-800 border border-hairline dark:border-neutral-700 text-ink dark:text-neutral-100 text-xs font-medium py-2 px-3 rounded-xl transition-colors">
+                    <span class="flex items-center gap-2">
+                        <i class="fa-solid fa-book-bookmark text-neutral-500 dark:text-neutral-400"></i>
+                        <span>Bank Ibarat</span>
+                    </span>
+                    <span id="bankCountBadge" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-paper dark:bg-neutral-900 border border-hairline dark:border-neutral-700 text-neutral-600 dark:text-neutral-300">0</span>
+                </button>
+            </div>
+
+            <!-- Search Box -->
+            <div class="relative">
+                <i class="fa-solid fa-magnifying-glass text-neutral-400 text-xs absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input
+                    type="text"
+                    id="searchHistoryInput"
+                    placeholder="Cari riwayat..."
+                    class="w-full bg-canvas dark:bg-neutral-800/60 border border-hairline dark:border-neutral-700 rounded-lg py-2 pl-8 pr-3 text-xs text-ink dark:text-neutral-100 placeholder-neutral-400 focus:outline-none focus:border-ink/40 dark:focus:border-neutral-500 transition-colors"
+                >
+            </div>
+
+            <!-- History List -->
+            <div class="flex-1 overflow-y-auto pr-1 -mr-1">
+                <p class="text-[10px] font-mono uppercase tracking-wider text-neutral-400 px-2 mb-2">Riwayat Diskusi</p>
+                <div id="historyList" class="space-y-1">
+                    <!-- Rendered dynamically from localStorage -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Clean Footer -->
+        <div class="p-4 border-t border-hairline dark:border-neutral-800 bg-canvas/60 dark:bg-neutral-900/80">
+            <p class="text-[11px] text-neutral-500 dark:text-neutral-400 leading-relaxed flex items-start gap-2">
+                <i class="fa-solid fa-circle-info text-neutral-400 mt-0.5 text-[10px] shrink-0"></i>
+                <span>AI sangat mungkin salah. Tetap rujuk kitab asli &amp; bertanya ke Ustadz/Ulama bersanad.</span>
+            </p>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="flex-1 flex flex-col min-w-0 bg-canvas dark:bg-neutral-950 relative">
+        
+        <!-- Minimalist Top Bar -->
+        <header class="h-14 px-3 sm:px-6 bg-paper/90 dark:bg-neutral-900/90 backdrop-blur-sm border-b border-hairline dark:border-neutral-800 flex items-center justify-between gap-2 shrink-0 z-10">
+            <div class="flex items-center gap-2 min-w-0">
+                <button id="openSidebarBtn" type="button" title="Buka/Tutup Sidebar" class="w-8 h-8 rounded-lg border border-hairline dark:border-neutral-700 bg-paper dark:bg-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-200 flex items-center justify-center transition-colors shrink-0">
+                    <i class="fa-solid fa-bars text-xs"></i>
+                </button>
+
+                <!-- Active Focus Mode Dropdown -->
+                <div class="relative min-w-0">
+                    <select id="focusModeSelect" class="appearance-none bg-canvas dark:bg-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-700 border border-hairline dark:border-neutral-700 text-ink dark:text-neutral-100 text-xs font-medium rounded-full pl-3.5 pr-7 py-1.5 focus:outline-none cursor-pointer transition-colors truncate max-w-[165px] sm:max-w-none">
+                        <option value="Umum">Fokus: Umum</option>
+                        <option value="Fikih Ibadah">Fokus: Fikih Ibadah</option>
+                        <option value="Muamalah">Fokus: Muamalah</option>
+                        <option value="Munakahat">Fokus: Munakahat</option>
+                        <option value="Bahtsul Masa'il">Fokus: Bahtsul Masa'il</option>
+                        <option value="Hukum Negara">Fokus: Hukum Negara</option>
+                    </select>
+                    <i class="fa-solid fa-chevron-down text-[9px] text-neutral-500 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <!-- Response Style Toggle (Ringkas / Mendalam) -->
+                <div class="bg-canvas dark:bg-neutral-800 border border-hairline dark:border-neutral-700 p-0.5 rounded-full flex items-center" role="group" aria-label="Gaya Jawaban">
+                    <button type="button" data-style="Ringkas" class="style-toggle px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium transition-all bg-ink dark:bg-neutral-100 text-paper dark:text-ink">
+                        Ringkas
+                    </button>
+                    <button type="button" data-style="Mendalam" class="style-toggle px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium transition-all text-neutral-600 dark:text-neutral-300 hover:text-ink dark:hover:text-white">
+                        Mendalam
+                    </button>
+                </div>
+
+                <!-- Dark/Light Mode Toggle -->
+                <button id="themeToggleBtn" type="button" title="Ganti Mode Gelap/Terang" class="w-8 h-8 rounded-full border border-hairline dark:border-neutral-700 bg-paper dark:bg-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-200 flex items-center justify-center transition-colors shrink-0">
+                    <i class="fa-solid fa-moon text-xs dark:hidden"></i>
+                    <i class="fa-solid fa-sun text-xs hidden dark:inline text-amber-400"></i>
+                </button>
+
+                <!-- Syamilah API Config Button -->
+                <button id="openSyamilahBtn" type="button" title="Pengaturan API shamela.ws" class="h-8 px-2.5 rounded-full border border-hairline dark:border-neutral-700 bg-paper dark:bg-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-200 flex items-center gap-1.5 text-[11px] font-medium transition-colors shrink-0">
+                    <i class="fa-solid fa-globe text-[11px]"></i>
+                    <span class="hidden sm:inline">Syamilah</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Scrollable Workspace -->
+        <main id="chatScrollArea" class="flex-1 overflow-y-auto px-4 sm:px-6 flex flex-col">
+            
+            <!-- WELCOME / EMPTY STATE -->
+            <div id="emptyState" class="flex-1 flex flex-col items-center justify-center max-w-2xl w-full mx-auto py-10">
+                <div class="w-11 h-11 rounded-2xl bg-paper dark:bg-neutral-900 border border-hairline dark:border-neutral-800 flex items-center justify-center mb-5 text-ink dark:text-neutral-100">
+                    <i class="fa-solid fa-book-open text-base"></i>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-semibold text-center tracking-tight mb-2">
+                    Mau bahas persoalan hukum apa hari ini?
+                </h2>
+                <p class="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 text-center max-w-md mb-8">
+                    Diskusikan fikih, bahtsul masa'il, muamalah, maupun hukum negara dengan format dalil terstruktur dan dukungan Bank Ibarat lokal.
+                </p>
+
+                <!-- 2x2 Grid of Clickable Prompt Cards + Shuffle Button -->
+                <div class="w-full space-y-3">
+                    <div id="promptGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
+                        <!-- Rendered dynamically with shuffle support -->
+                    </div>
+                    <div class="flex justify-center pt-1">
+                        <button id="shufflePromptsBtn" type="button" class="inline-flex items-center gap-2 text-xs font-medium text-neutral-600 dark:text-neutral-300 bg-paper dark:bg-neutral-900 hover:bg-neutral-100 dark:hover:bg-neutral-800 border border-hairline dark:border-neutral-700 px-3.5 py-2 rounded-full transition-colors">
+                            <i class="fa-solid fa-shuffle text-[11px]"></i>
+                            <span>Acak contoh pertanyaan lain</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRINT-ONLY A4 HEADER -->
+            <div id="printHeader" class="hidden max-w-3xl w-full mx-auto mb-6 pb-4 border-b-2 border-neutral-800">
+                <div class="flex items-center justify-between text-[11px] font-mono text-neutral-500 mb-3">
+                    <span>TanyaHukum AI</span>
+                    <span id="printDate"></span>
+                </div>
+                <p class="arabic-title text-2xl text-center mb-2">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+                <h1 id="printTitle" class="text-xl font-bold text-center text-neutral-900"></h1>
+                <p class="text-xs text-center text-neutral-500 mt-1">Dokumen Jawaban &amp; Rujukan Kitab Kuning</p>
+            </div>
+
+            <!-- MESSAGES AREA -->
+            <div id="messagesList" class="hidden max-w-3xl w-full mx-auto py-6 space-y-6 flex-1">
+                <!-- Messages injected dynamically -->
+            </div>
+        </main>
+
+        <!-- Bottom Input Area (Capsule Composer) -->
+        <div id="composerArea" class="px-4 sm:px-6 pb-4 pt-2 bg-gradient-to-t from-canvas dark:from-neutral-950 via-canvas dark:via-neutral-950 to-transparent shrink-0">
+            <div class="max-w-3xl mx-auto">
+                <form id="chatForm" class="bg-paper dark:bg-neutral-900 border border-hairline dark:border-neutral-700 focus-within:border-ink/50 dark:focus-within:border-neutral-500 rounded-full shadow-xs pl-5 pr-2 py-2 flex items-end gap-2.5 transition-colors">
+                    <textarea
+                        id="userInput"
+                        rows="1"
+                        placeholder="Ketik pertanyaan hukum atau fikih..."
+                        class="flex-1 bg-transparent text-sm text-ink dark:text-neutral-100 placeholder-neutral-400 focus:outline-none resize-none max-h-32 py-1.5 leading-relaxed"
+                    ></textarea>
+                    <button
+                        type="submit"
+                        id="sendBtn"
+                        disabled
+                        title="Kirim pertanyaan"
+                        class="w-9 h-9 rounded-full bg-neutral-200 dark:bg-neutral-800 text-neutral-400 flex items-center justify-center shrink-0 transition-all cursor-not-allowed"
+                    >
+                        <i class="fa-solid fa-arrow-up text-sm"></i>
+                    </button>
+                </form>
+                <p class="text-[11px] text-neutral-400 text-center mt-2">
+                    AI sangat mungkin salah. Tetap rujuk kitab asli &amp; bertanya ke Ustadz/Ulama bersanad.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- BANK IBARAT MODAL -->
+    <div id="bankIbaratModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+        <div class="bg-paper dark:bg-neutral-900 border border-hairline dark:border-neutral-800 rounded-2xl w-full max-w-2xl max-h-[88vh] flex flex-col shadow-xl overflow-hidden">
+            <!-- Modal Header -->
+            <div class="px-5 py-4 border-b border-hairline dark:border-neutral-800 flex items-center justify-between gap-3">
+                <div>
+                    <h3 class="text-base font-semibold flex items-center gap-2">
+                        <i class="fa-solid fa-book-bookmark text-sm"></i>
+                        <span>Bank Ibarat Lokal</span>
+                    </h3>
+                    <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">Data disimpan di browser dan otomatis menjadi konteks wajib AI saat kata kunci cocok.</p>
+                </div>
+                <button id="closeBankBtn" type="button" class="w-8 h-8 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-500 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-5 overflow-y-auto flex-1 space-y-5">
+                <!-- Add New Ibarat Form -->
+                <form id="bankForm" class="bg-canvas dark:bg-neutral-800/50 border border-hairline dark:border-neutral-700 rounded-xl p-4 space-y-3">
+                    <p class="text-xs font-semibold uppercase tracking-wider font-mono text-neutral-500 dark:text-neutral-400">Tambah Ibarat Baru</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input id="bankTopik" type="text" required placeholder="Topik / kata kunci (mis. tayamum, sakit)" class="w-full bg-paper dark:bg-neutral-900 border border-hairline dark:border-neutral-700 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-ink/40 dark:focus:border-neutral-500">
+                        <input id="bankStatus" type="text" required placeholder="Status hukum (mis. Boleh / Wajib)" class="w-full bg-paper dark:bg-neutral-900 border border-hairline dark:border-neutral-700 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-ink/40 dark:focus:border-neutral-500">
+                    </div>
+                    <input id="bankKitab" type="text" required placeholder="Nama Kitab - Bab/Fasal (tanpa nomor halaman/juz)" class="w-full bg-paper dark:bg-neutral-900 border border-hairline dark:border-neutral-700 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-ink/40 dark:focus:border-neutral-500">
+                    <textarea id="bankArab" rows="2" required placeholder="Teks Arab ibarat..." class="w-full bg-paper dark:bg-neutral-900 border border-hairline dark:border-neutral-700 rounded-lg px-3 py-2 arabic-ibarat text-base leading-loose focus:outline-none focus:border-ink/40 dark:focus:border-neutral-500"></textarea>
+                    <textarea id="bankTerjemah" rows="2" required placeholder="Terjemahan bahasa Indonesia..." class="w-full bg-paper dark:bg-neutral-900 border border-hairline dark:border-neutral-700 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-ink/40 dark:focus:border-neutral-500"></textarea>
+                    <div class="flex justify-end">
+                        <button type="submit" class="inline-flex items-center gap-1.5 bg-ink dark:bg-neutral-100 hover:bg-neutral-800 dark:hover:bg-neutral-200 text-paper dark:text-ink text-xs font-medium px-4 py-2 rounded-lg transition-colors">
+                            <i class="fa-solid fa-plus text-[10px]"></i>
+                            <span>Simpan ke Bank</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Search Bank -->
+                <div class="space-y-3">
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass text-neutral-400 text-xs absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input id="searchBankInput" type="text" placeholder="Cari topik, kitab, atau terjemahan..." class="w-full bg-canvas dark:bg-neutral-800/60 border border-hairline dark:border-neutral-700 rounded-lg py-2 pl-8 pr-3 text-xs focus:outline-none focus:border-ink/40 dark:focus:border-neutral-500">
+                    </div>
+                    <div id="bankList" class="space-y-2.5"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RENAME SESSION MODAL -->
+    <div id="renameModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+        <div class="bg-paper dark:bg-neutral-900 border border-hairline dark:border-neutral-800 rounded-2xl w-full max-w-sm shadow-xl overflow-hidden">
+            <div class="px-5 py-4 border-b border-hairline dark:border-neutral-800 flex items-center justify-between">
+                <h3 class="text-sm font-semibold">Ganti Nama Diskusi</h3>
+                <button id="closeRenameBtn" type="button" class="w-7 h-7 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-500 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+            </div>
+            <form id="renameForm" class="p-5 space-y-4">
+                <input id="renameInput" type="text" required maxlength="80" placeholder="Judul diskusi..." class="w-full bg-canvas dark:bg-neutral-800/60 border border-hairline dark:border-neutral-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-ink/40 dark:focus:border-neutral-500">
+                <div class="flex justify-end gap-2">
+                    <button id="cancelRenameBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-medium border border-hairline dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">Batal</button>
+                    <button type="submit" class="px-4 py-2 rounded-lg text-xs font-medium bg-ink dark:bg-neutral-100 text-paper dark:text-ink hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- SYAMILAH API CONFIG MODAL -->
+    <div id="syamilahModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+        <div class="bg-paper dark:bg-neutral-900 border border-hairline dark:border-neutral-800 rounded-2xl w-full max-w-md shadow-xl overflow-hidden">
+            <div class="px-5 py-4 border-b border-hairline dark:border-neutral-800 flex items-center justify-between">
+                <h3 class="text-sm font-semibold flex items-center gap-2">
+                    <i class="fa-solid fa-globe text-xs"></i>
+                    <span>Sumber Live shamela.ws</span>
+                </h3>
+                <button id="closeSyamilahBtn" type="button" class="w-7 h-7 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-500 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+            </div>
+            <form id="syamilahForm" class="p-5 space-y-3">
+                <p class="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
+                    Masukkan URL Web App <strong>Google Apps Script</strong> kamu untuk mengambil rujukan langsung dari <code class="font-mono">shamela.ws</code>. Kosongkan jika ingin memakai AI langsung + Bank Ibarat lokal saja.
+                </p>
+                <input id="syamilahUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full bg-canvas dark:bg-neutral-800/60 border border-hairline dark:border-neutral-700 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-ink/40 dark:focus:border-neutral-500">
+                <div class="flex justify-between items-center pt-1">
+                    <button id="clearSyamilahBtn" type="button" class="text-xs text-red-600 dark:text-red-400 hover:underline">Hapus URL</button>
+                    <div class="flex gap-2">
+                        <button id="cancelSyamilahBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-medium border border-hairline dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">Batal</button>
+                        <button type="submit" class="px-4 py-2 rounded-lg text-xs font-medium bg-ink dark:bg-neutral-100 text-paper dark:text-ink hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors">Simpan</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-ink dark:bg-neutral-100 text-paper dark:text-ink text-xs font-medium px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50 flex items-center gap-2">
+        <i class="fa-solid fa-check text-[11px]"></i>
+        <span id="toastMessage">Tersalin</span>
+    </div>
+
+    <script>
+        // Konfigurasi Gemini API
+        const apiKey = ""; // Disediakan otomatis oleh runtime
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+        const STORAGE_KEY = 'tanyahukum_sessions_v2';
+        const BANK_KEY = 'tanyahukum_bank_ibarat_v1';
+        const SYAMILAH_URL_KEY = 'tanyahukum_syamilah_url';
+        const DEFAULT_SYAMILAH_URL = 'https://script.google.com/macros/s/AKfycbwLuTa0sI34v1G6c8WxA4BxQ45yeutYbpGtJeEGTxHB9UWi-h1hLctLXPoGcc4L5nwv7A/exec';
+
+        // 3 Data Awal (Seed Database) Bank Ibarat Lokal
+        const SEED_IBARAT = [
+            {
+                id: 'seed-tayamum',
+                topik: 'tayamum, sakit, air, wudhu',
+                kitab: 'فتح القريب المجيب - فصل في شرائط التيمم',
+                arab: 'وَشَرَائِطُ التَّيَمُّمِ خَمْسَةُ أَشْيَاءَ: أَحَدُهَا وُجُودُ الْعُذْرِ بِسَفَرٍ أَوْ مَرَضٍ',
+                terjemah: 'Syarat dibolehkannya tayamum ada lima perkara, salah satunya adalah adanya uzur berupa safar atau sakit (yang membahayakan bila terkena air).',
+                statusHukum: 'Boleh / Rukhsah (Wajib sebagai pengganti wudhu saat ada uzur)'
+            },
+            {
+                id: 'seed-najis',
+                topik: 'najis, anjing, hewan, peliharaan, air liur',
+                kitab: 'فتح القريب المجيب - فصل في النجاسات وإزالتها',
+                arab: 'وَمَا نَجُسَ بِوُلُوغِ كَلْبٍ أَوْ خِنْزِيرٍ يُغْسَلُ سَبْعَ مَرَّاتٍ إِحْدَاهُنَّ بِالتُّرَابِ',
+                terjemah: 'Sesuatu yang terkena najis jilatan anjing atau babi wajib dibasuh tujuh kali, salah satunya dicampur dengan debu yang suci.',
+                statusHukum: 'Najis Mughallazhah (Wajib dibasuh 7 kali, salah satunya dengan debu)'
+            },
+            {
+                id: 'seed-jualbeli',
+                topik: 'jual beli, dropship, online, po, salam, akad',
+                kitab: 'فتح المعين - باب البيع',
+                arab: 'وَلَا يَصِحُّ بَيْعُ مَا لَمْ يَمْلِكْهُ الْبَائِعُ وَلَا مَا لَا يَقْدِرُ عَلَى تَسْلِيمِهِ',
+                terjemah: 'Tidak sah menjual barang yang belum dimiliki oleh penjual dan barang yang tidak mampu diserahterimakan (kecuali melalui akad salam/wakalah yang memenuhi syarat).',
+                statusHukum: 'Tidak Sah bila menjual barang yang belum dimiliki tanpa akad salam/wakalah'
+            }
+        ];
+
+        // State Aplikasi
+        let sessions = loadJSON(STORAGE_KEY, []);
+        let bankIbarat = loadBankIbarat();
+        let activeSessionId = null;
+        let currentStyle = 'Ringkas';
+        let isGenerating = false;
+
+        // DOM References
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        const openSidebarBtn = document.getElementById('openSidebarBtn');
+        const closeSidebarBtn = document.getElementById('closeSidebarBtn');
+        const newChatBtn = document.getElementById('newChatBtn');
+        const openBankBtn = document.getElementById('openBankBtn');
+        const closeBankBtn = document.getElementById('closeBankBtn');
+        const bankIbaratModal = document.getElementById('bankIbaratModal');
+        const bankCountBadge = document.getElementById('bankCountBadge');
+        const bankForm = document.getElementById('bankForm');
+        const searchBankInput = document.getElementById('searchBankInput');
+        const bankList = document.getElementById('bankList');
+        const renameModal = document.getElementById('renameModal');
+        const renameForm = document.getElementById('renameForm');
+        const renameInput = document.getElementById('renameInput');
+        const closeRenameBtn = document.getElementById('closeRenameBtn');
+        const cancelRenameBtn = document.getElementById('cancelRenameBtn');
+        const promptGrid = document.getElementById('promptGrid');
+        const shufflePromptsBtn = document.getElementById('shufflePromptsBtn');
+        const printTitle = document.getElementById('printTitle');
+        const printDate = document.getElementById('printDate');
+        const searchHistoryInput = document.getElementById('searchHistoryInput');
+        const historyList = document.getElementById('historyList');
+        const focusModeSelect = document.getElementById('focusModeSelect');
+        const styleButtons = document.querySelectorAll('.style-toggle');
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const emptyState = document.getElementById('emptyState');
+        const messagesList = document.getElementById('messagesList');
+        const chatScrollArea = document.getElementById('chatScrollArea');
+        const chatForm = document.getElementById('chatForm');
+        const userInput = document.getElementById('userInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+        const openSyamilahBtn = document.getElementById('openSyamilahBtn');
+        const syamilahModal = document.getElementById('syamilahModal');
+        const closeSyamilahBtn = document.getElementById('closeSyamilahBtn');
+        const cancelSyamilahBtn = document.getElementById('cancelSyamilahBtn');
+        const clearSyamilahBtn = document.getElementById('clearSyamilahBtn');
+        const syamilahForm = document.getElementById('syamilahForm');
+        const syamilahUrlInput = document.getElementById('syamilahUrlInput');
+
+        // Helper Storage
+        function loadJSON(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function saveJSON(key, data) {
+            try {
+                localStorage.setItem(key, JSON.stringify(data));
+            } catch (e) {}
+        }
+
+        function getSyamilahUrl() {
+            try {
+                const saved = localStorage.getItem(SYAMILAH_URL_KEY);
+                if (saved === null) return DEFAULT_SYAMILAH_URL;
+                return saved.trim();
+            } catch (e) {
+                return DEFAULT_SYAMILAH_URL;
+            }
+        }
+
+        function loadBankIbarat() {
+            const saved = loadJSON(BANK_KEY, null);
+            if (!saved || !Array.isArray(saved) || saved.length === 0) {
+                saveJSON(BANK_KEY, SEED_IBARAT);
+                return [...SEED_IBARAT];
+            }
+            return saved;
+        }
+
+        // Utility & UI Helpers
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function escapeAttr(str) {
+            return escapeHtml(str).replace(/\n/g, ' ');
+        }
+
+        let toastTimer = null;
+        function showToast(msg = 'Tersalin') {
+            toastMessage.textContent = msg;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 2200);
+        }
+
+        function copyText(text, successMsg = 'Teks berhasil disalin') {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (e) {
+                showToast('Gagal menyalin teks');
+            }
+            document.body.removeChild(ta);
+        }
+
+        window.toggleAccordion = function(dropId, chevId) {
+            const drop = document.getElementById(dropId);
+            const chev = document.getElementById(chevId);
+            if (drop) drop.classList.toggle('hidden');
+            if (chev) chev.classList.toggle('rotate-180');
+        };
+
+        window.toggleDalilTranslation = function(btn) {
+            const card = btn.closest('.kitab-card');
+            if (!card) return;
+            const tr = card.querySelector('.dalil-translation');
+            if (tr) tr.classList.toggle('hidden');
+        };
+
+        window.copyIbarat = function(btn) {
+            const card = btn.closest('.kitab-card');
+            if (!card) return;
+            const kitab = card.dataset.kitab || '';
+            const arab = card.dataset.arab || '';
+            const arti = card.dataset.arti || '';
+            const combined = `${kitab}\n\n${arab}${arti ? `\n\nArtinya: "${arti}"` : ''}`;
+            copyText(combined, 'Ibarat berhasil disalin');
+        };
+
+        window.copyMessageRaw = function(msgId) {
+            const el = document.getElementById(msgId);
+            if (el && el.dataset.raw) {
+                copyText(el.dataset.raw, 'Seluruh jawaban disalin');
+            }
+        };
+
+        // Direct PDF Download Helper (A4 format)
+        window.downloadSessionPDF = async function(btn) {
+            const session = sessions.find(s => s.id === activeSessionId);
+            if (!session || !session.messages || session.messages.length === 0) {
+                showToast('Belum ada diskusi untuk diunduh');
+                return;
+            }
+            if (typeof html2pdf === 'undefined') {
+                showToast('Pustaka PDF belum siap, coba beberapa saat lagi');
+                return;
+            }
+
+            const originalHtml = btn ? btn.innerHTML : '';
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-[11px]"></i> Menyiapkan PDF...`;
+            }
+
+            const container = document.createElement('div');
+            container.style.width = '190mm';
+            container.style.padding = '12mm';
+            container.style.background = '#ffffff';
+            container.style.color = '#111111';
+            container.style.fontFamily = "'Geist', sans-serif";
+            container.style.boxSizing = 'border-box';
+
+            const overlay = document.createElement('div');
+            overlay.style.position = 'fixed';
+            overlay.style.inset = '0';
+            overlay.style.zIndex = '99999';
+            overlay.style.background = '#ffffff';
+            overlay.style.overflow = 'auto';
+            overlay.style.display = 'flex';
+            overlay.style.flexDirection = 'column';
+            overlay.style.alignItems = 'center';
+            overlay.style.padding = '16px';
+
+            const statusBar = document.createElement('div');
+            statusBar.style.cssText = 'font-size:12px; color:#525252; margin-bottom:12px; font-family:Geist,sans-serif;';
+            statusBar.textContent = 'Sedang membuat PDF A4, mohon tunggu sebentar...';
+
+            const dateStr = new Date().toLocaleDateString('id-ID', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+
+            const headerHtml = `
+                <div style="border-bottom: 2px solid #111111; padding-bottom: 12px; margin-bottom: 18px;">
+                    <div style="display:flex; justify-content:space-between; font-size:10px; color:#6b7280; margin-bottom:8px;">
+                        <span>TanyaHukum AI</span>
+                        <span>${dateStr}</span>
+                    </div>
+                    <p style="font-family:'Amiri', serif; font-size:22px; text-align:center; margin:0 0 6px 0; direction:rtl; color:#010101;">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+                    <h1 style="font-size:16px; font-weight:700; text-align:center; margin:0; color:#010101;">${escapeHtml(session.title || 'Diskusi TanyaHukum AI')}</h1>
+                    <p style="font-size:11px; text-align:center; color:#6b7280; margin:4px 0 0 0;">Dokumen Jawaban &amp; Rujukan Kitab Kuning</p>
+                </div>
+            `;
+
+            const cloneMessages = messagesList.cloneNode(true);
+            cloneMessages.classList.remove('hidden', 'max-w-3xl', 'flex-1');
+            cloneMessages.style.display = 'block';
+            cloneMessages.style.width = '100%';
+            cloneMessages.style.color = '#111111';
+            cloneMessages.querySelectorAll('.no-print').forEach(el => el.remove());
+            cloneMessages.querySelectorAll('.dalil-translation').forEach(el => el.classList.remove('hidden'));
+            cloneMessages.querySelectorAll('.kitab-card').forEach(el => {
+                el.style.breakInside = 'avoid';
+                el.style.pageBreakInside = 'avoid';
+                el.style.border = '1px solid #d1d5db';
+                el.style.background = '#f9fafb';
+                el.style.color = '#111111';
+            });
+            cloneMessages.querySelectorAll('[id^="catatan-dalil-"], [id^="extra-ref-"]').forEach(el => {
+                el.classList.remove('hidden');
+            });
+
+            container.innerHTML = headerHtml;
+            container.appendChild(cloneMessages);
+            overlay.appendChild(statusBar);
+            overlay.appendChild(container);
+            document.body.appendChild(overlay);
+
+            if (document.fonts && document.fonts.ready) {
+                try { await document.fonts.ready; } catch (e) {}
+            }
+            await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 250)));
+
+            const safeName = (session.title || 'diskusi_tanyahukum')
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '_')
+                .replace(/^_+|_+$/g, '')
+                .slice(0, 50) || 'diskusi_tanyahukum';
+
+            try {
+                await html2pdf().set({
+                    margin: [10, 10, 10, 10],
+                    filename: `${safeName}.pdf`,
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: {
+                        scale: 2,
+                        useCORS: true,
+                        backgroundColor: '#ffffff',
+                        scrollX: 0,
+                        scrollY: 0,
+                        logging: false
+                    },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                }).from(container).save();
+                showToast('PDF berhasil diunduh');
+            } catch (e) {
+                showToast('Gagal mengunduh PDF');
+            } finally {
+                document.body.removeChild(overlay);
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = originalHtml;
+                }
+            }
+        };
+
+        // Auto-send Tarkib Request to AI
+        window.askTarkib = function(btn) {
+            if (isGenerating) return;
+            const card = btn.closest('.kitab-card');
+            if (!card) return;
+            const kitab = card.dataset.kitab || 'kitab kuning';
+            const arab = card.dataset.arab || '';
+            if (!arab) return;
+            userInput.value = `Tolong bedah tarkib / i'rab dan kaidah nahwu-sharaf secara jelas dan ringkas dari ibarat "${kitab}" berikut:\n\n${arab}`;
+            updateInputUI();
+            chatForm.dispatchEvent(new Event('submit'));
+        };
+
+        // Dark Mode Toggle
+        themeToggleBtn.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            try {
+                localStorage.setItem('tanyahukum_theme', isDark ? 'dark' : 'light');
+            } catch (e) {}
+        });
+
+        // Sidebar Controls (Mobile & Desktop)
+        function toggleSidebar() {
+            if (window.innerWidth < 1024) {
+                const isClosed = sidebar.classList.contains('-translate-x-full');
+                sidebar.classList.toggle('-translate-x-full', !isClosed);
+                sidebarOverlay.classList.toggle('hidden', !isClosed);
+            } else {
+                sidebar.classList.toggle('lg:hidden');
+            }
+        }
+
+        function closeMobileSidebar() {
+            sidebar.classList.add('-translate-x-full');
+            sidebarOverlay.classList.add('hidden');
+        }
+
+        openSidebarBtn.addEventListener('click', toggleSidebar);
+        closeSidebarBtn.addEventListener('click', closeMobileSidebar);
+        sidebarOverlay.addEventListener('click', closeMobileSidebar);
+
+        // Bank Ibarat Modal Controls
+        window.openBankModal = function() {
+            bankIbaratModal.classList.remove('hidden');
+            bankIbaratModal.classList.add('flex');
+            renderBankList(searchBankInput.value);
+        };
+
+        function closeBankModal() {
+            bankIbaratModal.classList.add('hidden');
+            bankIbaratModal.classList.remove('flex');
+        }
+
+        openBankBtn.addEventListener('click', () => {
+            window.openBankModal();
+            if (window.innerWidth < 1024) closeMobileSidebar();
+        });
+
+        // Syamilah Modal Controls
+        function openSyamilahModal() {
+            syamilahUrlInput.value = getSyamilahUrl();
+            syamilahModal.classList.remove('hidden');
+            syamilahModal.classList.add('flex');
+            setTimeout(() => syamilahUrlInput.focus(), 50);
+        }
+        function closeSyamilahModal() {
+            syamilahModal.classList.add('hidden');
+            syamilahModal.classList.remove('flex');
+        }
+        openSyamilahBtn.addEventListener('click', openSyamilahModal);
+        closeSyamilahBtn.addEventListener('click', closeSyamilahModal);
+        cancelSyamilahBtn.addEventListener('click', closeSyamilahModal);
+        syamilahModal.addEventListener('click', (e) => {
+            if (e.target === syamilahModal) closeSyamilahModal();
+        });
+        clearSyamilahBtn.addEventListener('click', () => {
+            localStorage.setItem(SYAMILAH_URL_KEY, '');
+            syamilahUrlInput.value = '';
+            showToast('URL Syamilah dikosongkan');
+            closeSyamilahModal();
+        });
+        syamilahForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = syamilahUrlInput.value.trim();
+            if (val && !val.startsWith('http')) {
+                showToast('Masukkan URL Web App yang valid');
+                return;
+            }
+            if (val) {
+                localStorage.setItem(SYAMILAH_URL_KEY, val);
+                showToast('URL Syamilah disimpan');
+            } else {
+                localStorage.setItem(SYAMILAH_URL_KEY, '');
+                showToast('URL Syamilah dikosongkan');
+            }
+            closeSyamilahModal();
+        });
+        closeBankBtn.addEventListener('click', closeBankModal);
+        bankIbaratModal.addEventListener('click', (e) => {
+            if (e.target === bankIbaratModal) closeBankModal();
+        });
+
+        function renderBankList(filter = '') {
+            bankCountBadge.textContent = bankIbarat.length;
+            const q = filter.trim().toLowerCase();
+            const filtered = q
+                ? bankIbarat.filter(item =>
+                    (item.topik || '').toLowerCase().includes(q) ||
+                    (item.kitab || '').toLowerCase().includes(q) ||
+                    (item.terjemah || '').toLowerCase().includes(q)
+                )
+                : bankIbarat;
+
+            if (filtered.length === 0) {
+                bankList.innerHTML = `<p class="text-xs text-neutral-400 text-center py-6">Tidak ada ibarat yang cocok.</p>`;
+                return;
+            }
+
+            bankList.innerHTML = filtered.map(item => `
+                <div class="rounded-xl border border-hairline dark:border-neutral-700 bg-canvas/50 dark:bg-neutral-800/40 p-3.5 space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="arabic-title text-[15px] font-semibold text-ink dark:text-neutral-100 leading-snug">${escapeHtml(item.kitab)}</p>
+                            <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-paper dark:bg-neutral-900 border border-hairline dark:border-neutral-700 text-neutral-600 dark:text-neutral-300">${escapeHtml(item.topik)}</span>
+                                <span class="text-[11px] font-medium text-neutral-700 dark:text-neutral-200">${escapeHtml(item.statusHukum)}</span>
+                            </div>
+                        </div>
+                        <button type="button" data-del-bank="${escapeAttr(item.id)}" title="Hapus ibarat" class="text-neutral-400 hover:text-red-500 p-1 rounded transition-colors shrink-0">
+                            <i class="fa-regular fa-trash-can text-xs"></i>
+                        </button>
+                    </div>
+                    <p class="arabic-ibarat text-base leading-loose text-ink dark:text-neutral-100 bg-paper dark:bg-neutral-900 border border-hairline dark:border-neutral-700 rounded-lg px-3 py-2">${escapeHtml(item.arab)}</p>
+                    <p class="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">${escapeHtml(item.terjemah)}</p>
+                </div>
+            `).join('');
+
+            bankList.querySelectorAll('[data-del-bank]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.dataset.delBank;
+                    bankIbarat = bankIbarat.filter(item => item.id !== id);
+                    saveJSON(BANK_KEY, bankIbarat);
+                    renderBankList(searchBankInput.value);
+                    showToast('Ibarat dihapus');
+                });
+            });
+        }
+
+        function findRelevantIbarat(query) {
+            const q = (query || '').toLowerCase();
+            return bankIbarat.filter(item => {
+                const keywords = (item.topik || '').toLowerCase().split(',').map(k => k.trim()).filter(Boolean);
+                return keywords.some(k => q.includes(k));
+            });
+        }
+
+        searchBankInput.addEventListener('input', (e) => renderBankList(e.target.value));
+
+        bankForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newItem = {
+                id: 'bank-' + Date.now(),
+                topik: document.getElementById('bankTopik').value.trim(),
+                statusHukum: document.getElementById('bankStatus').value.trim(),
+                kitab: document.getElementById('bankKitab').value.trim(),
+                arab: document.getElementById('bankArab').value.trim(),
+                terjemah: document.getElementById('bankTerjemah').value.trim()
+            };
+            bankIbarat.unshift(newItem);
+            saveJSON(BANK_KEY, bankIbarat);
+            bankForm.reset();
+            renderBankList(searchBankInput.value);
+            showToast('Ibarat disimpan ke bank lokal');
+        });
+
+        function updateInputUI() {
+            const hasText = userInput.value.trim().length > 0;
+            sendBtn.disabled = !hasText || isGenerating;
+            if (hasText && !isGenerating) {
+                sendBtn.className = 'w-9 h-9 rounded-full bg-ink dark:bg-neutral-100 text-paper dark:text-ink flex items-center justify-center shrink-0 transition-all cursor-pointer';
+            } else {
+                sendBtn.className = 'w-9 h-9 rounded-full bg-neutral-200 dark:bg-neutral-800 text-neutral-400 flex items-center justify-center shrink-0 transition-all cursor-not-allowed';
+            }
+            userInput.style.height = 'auto';
+            userInput.style.height = Math.min(userInput.scrollHeight, 128) + 'px';
+        }
+
+        userInput.addEventListener('input', updateInputUI);
+        userInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                if (!sendBtn.disabled) chatForm.dispatchEvent(new Event('submit'));
+            }
+        });
+
+        styleButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentStyle = btn.dataset.style || 'Ringkas';
+                styleButtons.forEach(b => {
+                    const active = b === btn;
+                    b.className = active
+                        ? 'style-toggle px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium transition-all bg-ink dark:bg-neutral-100 text-paper dark:text-ink'
+                        : 'style-toggle px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium transition-all text-neutral-600 dark:text-neutral-300 hover:text-ink dark:hover:text-white';
+                });
+            });
+        });
+
+        // Quick Prompt Bank & Shuffle
+        const PROMPT_BANK = [
+            { tag: 'Fikih Ibadah', title: 'Hukum Tayamum Orang Sakit', prompt: 'Hukum tayamum bagi orang sakit yang tidak boleh kena air' },
+            { tag: 'Fikih Ibadah', title: 'Qadha Sholat Lama', prompt: 'Bagaimana ketentuan qadha sholat yang tertinggal lama?' },
+            { tag: 'Muamalah', title: 'Hukum Jual Beli Dropship', prompt: 'Apa hukum jual beli online dengan sistem dropship atau PO?' },
+            { tag: 'Thaharah', title: 'Najis Hewan Peliharaan', prompt: 'Bagaimana hukum najis air liur dan bulu hewan peliharaan seperti kucing dan anjing?' },
+            { tag: 'Fikih Puasa', title: 'Inhaler Saat Puasa', prompt: 'Apakah penggunaan inhaler asma membatalkan puasa?' },
+            { tag: 'Zakat', title: 'Zakat Gaji Bulanan', prompt: 'Bagaimana ketentuan zakat penghasilan atau gaji bulanan?' },
+            { tag: 'Fikih Ibadah', title: 'Sholat Bawa HP', prompt: 'Bagaimana hukum sholat sambil membawa HP yang berbunyi atau menampilkan foto?' },
+            { tag: 'Muamalah', title: 'Hukum Paylater & Bunga', prompt: 'Apa hukum menggunakan layanan paylater atau cicilan berbunga dalam fikih muamalah?' },
+            { tag: 'Munakahat', title: 'Wali Nikah Berhalangan', prompt: 'Siapa yang berhak menjadi wali nikah jika ayah kandung berhalangan atau meninggal?' },
+            { tag: 'Sosial', title: 'Hukum Live Bersama Non-Mahram', prompt: 'Bagaimana hukum siaran langsung (live) di media sosial bersama yang bukan mahram?' },
+            { tag: 'Bahtsul Masa\'il', title: 'Hukum Ucapan Hari Raya', prompt: 'Bagaimana pandangan ulama tentang hukum mengucapkan selamat hari raya agama lain?' },
+            { tag: 'Thaharah', title: 'Wudhu Pakai Air Hujan', prompt: 'Apakah sah berwudhu menggunakan air hujan atau air kolam ikan?' }
+        ];
+
+        function renderRandomPrompts() {
+            const shuffled = [...PROMPT_BANK].sort(() => Math.random() - 0.5).slice(0, 4);
+            promptGrid.innerHTML = shuffled.map(item => `
+                <button type="button" data-prompt="${escapeAttr(item.prompt)}" class="prompt-card group text-left bg-paper dark:bg-neutral-900 hover:bg-neutral-50 dark:hover:bg-neutral-800/80 border border-hairline dark:border-neutral-800 hover:border-neutral-300 dark:hover:border-neutral-600 rounded-xl p-4 transition-all">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-neutral-400">${escapeHtml(item.tag)}</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-neutral-300 dark:text-neutral-600 group-hover:text-ink dark:group-hover:text-white transition-colors"></i>
+                    </div>
+                    <p class="text-[13px] font-medium leading-snug">${escapeHtml(item.title)}</p>
+                </button>
+            `).join('');
+
+            promptGrid.querySelectorAll('.prompt-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    if (isGenerating) return;
+                    userInput.value = card.dataset.prompt || '';
+                    updateInputUI();
+                    chatForm.dispatchEvent(new Event('submit'));
+                });
+            });
+        }
+
+        shufflePromptsBtn.addEventListener('click', () => {
+            renderRandomPrompts();
+            showToast('Contoh pertanyaan diacak');
+        });
+
+        // Print A4 PDF Helper
+        window.printSessionA4 = function() {
+            const session = sessions.find(s => s.id === activeSessionId);
+            if (printTitle) printTitle.textContent = session ? session.title : 'Diskusi TanyaHukum AI';
+            if (printDate) {
+                printDate.textContent = new Date().toLocaleDateString('id-ID', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                });
+            }
+            window.print();
+        };
+
+        // Rename Modal Controls
+        let renamingSessionId = null;
+        function openRenameModal(id) {
+            const session = sessions.find(s => s.id === id);
+            if (!session) return;
+            renamingSessionId = id;
+            renameInput.value = session.title || '';
+            renameModal.classList.remove('hidden');
+            renameModal.classList.add('flex');
+            setTimeout(() => renameInput.focus(), 50);
+        }
+
+        function closeRenameModal() {
+            renamingSessionId = null;
+            renameModal.classList.add('hidden');
+            renameModal.classList.remove('flex');
+        }
+
+        closeRenameBtn.addEventListener('click', closeRenameModal);
+        cancelRenameBtn.addEventListener('click', closeRenameModal);
+        renameModal.addEventListener('click', (e) => {
+            if (e.target === renameModal) closeRenameModal();
+        });
+        renameForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!renamingSessionId) return;
+            const session = sessions.find(s => s.id === renamingSessionId);
+            const newTitle = renameInput.value.trim();
+            if (session && newTitle) {
+                session.title = newTitle;
+                saveJSON(STORAGE_KEY, sessions);
+                renderHistoryList(searchHistoryInput.value);
+                showToast('Nama diskusi diperbarui');
+            }
+            closeRenameModal();
+        });
+
+        // Close open history dropdown menus when clicking outside
+        let openMenuSessionId = null;
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('[data-menu-wrap]') && openMenuSessionId) {
+                openMenuSessionId = null;
+                renderHistoryList(searchHistoryInput.value);
+            }
+        });
+
+        // New Chat
+        newChatBtn.addEventListener('click', () => {
+            activeSessionId = null;
+            messagesList.innerHTML = '';
+            messagesList.classList.add('hidden');
+            emptyState.classList.remove('hidden');
+            renderHistoryList(searchHistoryInput.value);
+            if (window.innerWidth < 1024) closeMobileSidebar();
+            userInput.focus();
+        });
+
+        // Search History
+        searchHistoryInput.addEventListener('input', (e) => renderHistoryList(e.target.value));
+
+        // Render Sidebar History List
+        function renderHistoryList(filterText = '') {
+            const query = filterText.trim().toLowerCase();
+            const filtered = (query
+                ? sessions.filter(s => (s.title || '').toLowerCase().includes(query))
+                : [...sessions]
+            ).sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+
+            if (filtered.length === 0) {
+                historyList.innerHTML = `<p class="text-xs text-neutral-400 px-2 py-3 text-center">Belum ada riwayat diskusi.</p>`;
+                return;
+            }
+
+            historyList.innerHTML = filtered.map(s => {
+                const isActive = s.id === activeSessionId;
+                const isMenuOpen = s.id === openMenuSessionId;
+                return `
+                    <div class="relative group flex items-center justify-between gap-1 rounded-lg px-2.5 py-2 cursor-pointer transition-colors ${isActive ? 'bg-neutral-100 dark:bg-neutral-800 text-ink dark:text-white font-medium' : 'text-neutral-600 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-800/50 hover:text-ink dark:hover:text-neutral-100'}" data-id="${escapeAttr(s.id)}">
+                        <div class="min-w-0 flex-1 flex items-center gap-2">
+                            <i class="${s.pinned ? 'fa-solid fa-thumbtack text-ink dark:text-neutral-100' : 'fa-regular fa-message'} text-[11px] shrink-0"></i>
+                            <span class="text-xs truncate">${escapeHtml(s.title || 'Diskusi Baru')}</span>
+                        </div>
+                        <div class="relative shrink-0" data-menu-wrap>
+                            <button type="button" data-menu-btn="${escapeAttr(s.id)}" title="Aksi diskusi" class="${isMenuOpen ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'} text-neutral-400 hover:text-ink dark:hover:text-white p-1 rounded transition-opacity">
+                                <i class="fa-solid fa-ellipsis-vertical text-[11px]"></i>
+                            </button>
+                            ${isMenuOpen ? `
+                                <div class="absolute right-0 top-7 w-40 rounded-xl bg-paper dark:bg-neutral-900 border border-hairline dark:border-neutral-700 shadow-lg py-1.5 z-50 text-xs font-normal text-ink dark:text-neutral-100">
+                                    <button type="button" data-action="pin" data-action-id="${escapeAttr(s.id)}" class="w-full px-3 py-1.5 text-left hover:bg-neutral-100 dark:hover:bg-neutral-800 flex items-center gap-2.5">
+                                        <i class="fa-solid fa-thumbtack w-3.5 text-center text-neutral-500 text-[11px]"></i>
+                                        <span>${s.pinned ? 'Lepas sematan' : 'Sematkan'}</span>
+                                    </button>
+                                    <button type="button" data-action="rename" data-action-id="${escapeAttr(s.id)}" class="w-full px-3 py-1.5 text-left hover:bg-neutral-100 dark:hover:bg-neutral-800 flex items-center gap-2.5">
+                                        <i class="fa-regular fa-pen-to-square w-3.5 text-center text-neutral-500 text-[11px]"></i>
+                                        <span>Ganti nama</span>
+                                    </button>
+                                    <button type="button" data-action="share" data-action-id="${escapeAttr(s.id)}" class="w-full px-3 py-1.5 text-left hover:bg-neutral-100 dark:hover:bg-neutral-800 flex items-center gap-2.5">
+                                        <i class="fa-solid fa-share-nodes w-3.5 text-center text-neutral-500 text-[11px]"></i>
+                                        <span>Bagikan</span>
+                                    </button>
+                                    <div class="my-1 border-t border-hairline dark:border-neutral-800"></div>
+                                    <button type="button" data-action="delete" data-action-id="${escapeAttr(s.id)}" class="w-full px-3 py-1.5 text-left text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 flex items-center gap-2.5">
+                                        <i class="fa-regular fa-trash-can w-3.5 text-center text-[11px]"></i>
+                                        <span>Hapus</span>
+                                    </button>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            historyList.querySelectorAll('[data-id]').forEach(item => {
+                item.addEventListener('click', (e) => {
+                    if (e.target.closest('[data-menu-wrap]')) return;
+                    const session = sessions.find(s => s.id === item.dataset.id);
+                    if (!session) return;
+                    activeSessionId = session.id;
+                    if (session.mode) focusModeSelect.value = session.mode;
+                    renderMessages(session.messages || []);
+                    renderHistoryList(searchHistoryInput.value);
+                    if (window.innerWidth < 1024) closeMobileSidebar();
+                });
+            });
+
+            historyList.querySelectorAll('[data-menu-btn]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const id = btn.dataset.menuBtn;
+                    openMenuSessionId = openMenuSessionId === id ? null : id;
+                    renderHistoryList(searchHistoryInput.value);
+                });
+            });
+
+            historyList.querySelectorAll('[data-action]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const action = btn.dataset.action;
+                    const id = btn.dataset.actionId;
+                    const session = sessions.find(s => s.id === id);
+                    openMenuSessionId = null;
+
+                    if (!session) return;
+
+                    if (action === 'pin') {
+                        session.pinned = !session.pinned;
+                        saveJSON(STORAGE_KEY, sessions);
+                        showToast(session.pinned ? 'Diskusi disematkan' : 'Sematan dilepas');
+                        renderHistoryList(searchHistoryInput.value);
+                    } else if (action === 'rename') {
+                        renderHistoryList(searchHistoryInput.value);
+                        openRenameModal(id);
+                    } else if (action === 'share') {
+                        const summary = (session.messages || [])
+                            .map(m => `${m.role === 'user' ? 'Pertanyaan' : 'TanyaHukum AI'}:\n${m.text}`)
+                            .join('\n\n---\n\n');
+                        copyText(`Diskusi: ${session.title}\n\n${summary}`, 'Ringkasan diskusi disalin');
+                        renderHistoryList(searchHistoryInput.value);
+                    } else if (action === 'delete') {
+                        sessions = sessions.filter(s => s.id !== id);
+                        saveJSON(STORAGE_KEY, sessions);
+                        if (activeSessionId === id) {
+                            activeSessionId = null;
+                            messagesList.innerHTML = '';
+                            messagesList.classList.add('hidden');
+                            emptyState.classList.remove('hidden');
+                        }
+                        showToast('Diskusi dihapus');
+                        renderHistoryList(searchHistoryInput.value);
+                    }
+                });
+            });
+        }
+
+        // Format AI Response into Interactive UI
+        function formatAIResponse(rawText, uniqueMsgId) {
+            const uid = uniqueMsgId || ('u' + Date.now() + Math.floor(Math.random() * 10000));
+
+            const dalilRegex = /\[DALIL\]([\s\S]*?)\[\/DALIL\]/gi;
+            const dalils = [];
+            let textClean = rawText.replace(dalilRegex, (match, content) => {
+                const kitabMatch = content.match(/KITAB:\s*(.+)/i);
+                const arabMatch = content.match(/ARAB:\s*([\s\S]*?)(?=\n(?:TERJEMAH|TERJEMAHAN|ARTI):|$)/i);
+                const artiMatch = content.match(/(?:TERJEMAH|TERJEMAHAN|ARTI):\s*([\s\S]*?)$/i);
+
+                dalils.push({
+                    num: dalils.length + 1,
+                    kitab: kitabMatch ? kitabMatch[1].trim() : "Kitab Kuning Mu'tabar",
+                    arab: arabMatch ? arabMatch[1].trim() : '',
+                    arti: artiMatch ? artiMatch[1].trim() : ''
+                });
+                return '';
+            });
+
+            const refTambahanRegex = /\[REFERENSI_TAMBAHAN\]([\s\S]*?)\[\/REFERENSI_TAMBAHAN\]/i;
+            let extraRefs = [];
+            textClean = textClean.replace(refTambahanRegex, (match, content) => {
+                extraRefs = content
+                    .split('\n')
+                    .map(line => line.replace(/^[-*•\d.]+\s*/, '').trim())
+                    .filter(Boolean);
+                return '';
+            });
+
+            let statusHukum = '';
+            let intiJawaban = textClean.trim();
+
+            const statusMatch = textClean.match(/STATUS_HUKUM:\s*([\s\S]*?)(?=\n\s*INTI_JAWABAN:|$)/i);
+            const intiMatch = textClean.match(/INTI_JAWABAN:\s*([\s\S]*?)$/i);
+
+            if (statusMatch) statusHukum = statusMatch[1].trim();
+            if (intiMatch) intiJawaban = intiMatch[1].trim();
+
+            let html = '';
+
+            if (dalils.length > 0) {
+                const dropId = `rujukan-drop-${uid}`;
+                const chevId = `rujukan-chev-${uid}`;
+                const itemsHtml = dalils.map(d => `
+                    <div class="px-3.5 py-2.5 flex items-center justify-between gap-3 border-b border-hairline dark:border-neutral-800 last:border-b-0">
+                        <p class="arabic-title text-[15px] font-medium truncate">${escapeHtml(d.kitab)}</p>
+                        <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full bg-neutral-100 dark:bg-neutral-800 border border-hairline dark:border-neutral-700 shrink-0">#${d.num}</span>
+                    </div>
+                `).join('');
+
+                html += `
+                    <div class="mb-4 no-print">
+                        <button type="button" onclick="toggleAccordion('${dropId}', '${chevId}')" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200/80 dark:hover:bg-neutral-700 border border-hairline dark:border-neutral-700 text-xs font-medium transition-colors">
+                            <i class="fa-solid fa-circle-check text-[11px]"></i>
+                            <span>✓ Rujukan selesai &mdash; ${dalils.length} rujukan ditemukan</span>
+                            <i id="${chevId}" class="fa-solid fa-chevron-down text-[9px] text-neutral-500 transition-transform duration-200"></i>
+                        </button>
+                        <div id="${dropId}" class="hidden mt-2 rounded-xl border border-hairline dark:border-neutral-700 bg-paper dark:bg-neutral-900 shadow-sm overflow-hidden max-w-md">
+                            <div class="px-3.5 py-2 bg-canvas dark:bg-neutral-800/70 border-b border-hairline dark:border-neutral-700 font-mono text-[10px] uppercase tracking-wider text-neutral-500">
+                                Daftar Rujukan Kitab (${dalils.length})
+                            </div>
+                            ${itemsHtml}
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (statusHukum) {
+                html += `
+                    <div class="mb-4">
+                        <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-1">STATUS HUKUM</p>
+                        <p class="text-sm sm:text-[15px] font-bold leading-snug">${escapeHtml(statusHukum)}</p>
+                    </div>
+                `;
+            }
+
+            if (intiJawaban) {
+                html += `
+                    <div class="mb-4">
+                        ${statusHukum ? `<p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-1.5">INTI JAWABAN</p>` : ''}
+                        <div class="markdown-body text-neutral-800 dark:text-neutral-200">${marked.parse(intiJawaban)}</div>
+                    </div>
+                `;
+            }
+
+            if (dalils.length > 0) {
+                html += `<div class="space-y-4 my-4">`;
+                dalils.forEach(d => {
+                    html += `
+                        <div class="kitab-card rounded-xl border border-hairline dark:border-neutral-700 bg-canvas/50 dark:bg-neutral-800/40 overflow-hidden"
+                             data-kitab="${escapeAttr(d.kitab)}"
+                             data-arab="${escapeAttr(d.arab)}"
+                             data-arti="${escapeAttr(d.arti)}">
+                            <div class="px-4 py-2.5 bg-paper dark:bg-neutral-900 border-b border-hairline dark:border-neutral-700 flex flex-wrap items-center justify-between gap-2">
+                                <span class="font-mono inline-flex items-center gap-1.5 text-[11px] font-semibold bg-neutral-100 dark:bg-neutral-800 border border-hairline dark:border-neutral-700 px-2.5 py-0.5 rounded-full shrink-0">
+                                    Dalil #${d.num}
+                                </span>
+                                <p class="arabic-title text-[15px] font-semibold leading-snug text-right">${escapeHtml(d.kitab)}</p>
+                            </div>
+                            <div class="p-4 space-y-3">
+                                ${d.arab ? `<div class="arabic-ibarat bg-paper dark:bg-neutral-900 border border-hairline dark:border-neutral-700 rounded-lg px-4 py-3 text-ink dark:text-neutral-100 select-all">${escapeHtml(d.arab)}</div>` : ''}
+                                ${d.arti ? `
+                                    <div class="dalil-translation hidden rounded-lg bg-paper dark:bg-neutral-900 border border-hairline dark:border-neutral-700 px-3.5 py-2.5 text-[13px] text-neutral-700 dark:text-neutral-300 leading-relaxed">
+                                        <span class="font-semibold text-ink dark:text-white">Terjemah:</span> &ldquo;${escapeHtml(d.arti)}&rdquo;
+                                    </div>
+                                ` : ''}
+                                <div class="flex flex-wrap items-center justify-end gap-2 pt-1 no-print">
+                                    ${d.arti ? `
+                                        <button type="button" onclick="toggleDalilTranslation(this)" class="inline-flex items-center gap-1.5 text-[11px] font-medium bg-paper dark:bg-neutral-900 border border-hairline dark:border-neutral-700 hover:border-neutral-400 px-2.5 py-1.5 rounded-lg transition-colors">
+                                            <i class="fa-solid fa-language text-[11px]"></i> Terjemah
+                                        </button>
+                                    ` : ''}
+                                    ${d.arab ? `
+                                        <button type="button" onclick="askTarkib(this)" class="inline-flex items-center gap-1.5 text-[11px] font-medium bg-paper dark:bg-neutral-900 border border-hairline dark:border-neutral-700 hover:border-neutral-400 px-2.5 py-1.5 rounded-lg transition-colors">
+                                            <i class="fa-solid fa-pen-nib text-[10px]"></i> Tarkib
+                                        </button>
+                                    ` : ''}
+                                    <button type="button" onclick="copyIbarat(this)" class="inline-flex items-center gap-1.5 text-[11px] font-medium bg-paper dark:bg-neutral-900 border border-hairline dark:border-neutral-700 hover:border-neutral-400 px-2.5 py-1.5 rounded-lg transition-colors">
+                                        <i class="fa-regular fa-copy text-[10px]"></i> Salin Ibarat
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+
+            html += `
+                <div class="flex flex-wrap items-center gap-2 pt-3 mt-3 border-t border-hairline dark:border-neutral-800 no-print">
+                    <button type="button" onclick="downloadSessionPDF(this)" class="inline-flex items-center gap-1.5 text-[11px] font-medium bg-canvas dark:bg-neutral-800 hover:bg-neutral-200/70 dark:hover:bg-neutral-700 border border-hairline dark:border-neutral-700 px-3 py-1.5 rounded-lg transition-colors">
+                        <i class="fa-regular fa-file-pdf text-[11px]"></i> Unduh PDF
+                    </button>
+                    <button type="button" onclick="copyMessageRaw('${uid}')" class="inline-flex items-center gap-1.5 text-[11px] font-medium bg-canvas dark:bg-neutral-800 hover:bg-neutral-200/70 dark:hover:bg-neutral-700 border border-hairline dark:border-neutral-700 px-3 py-1.5 rounded-lg transition-colors">
+                        <i class="fa-regular fa-copy text-[11px]"></i> Salin Semua
+                    </button>
+                    <button type="button" onclick="openBankModal()" class="inline-flex items-center gap-1.5 text-[11px] font-medium bg-canvas dark:bg-neutral-800 hover:bg-neutral-200/70 dark:hover:bg-neutral-700 border border-hairline dark:border-neutral-700 px-3 py-1.5 rounded-lg transition-colors">
+                        <i class="fa-solid fa-plus text-[10px]"></i> Usul Ibarat
+                    </button>
+                </div>
+            `;
+
+            if (dalils.length > 0) {
+                const catatanId = `catatan-dalil-${uid}`;
+                const catatanChevId = `catatan-chev-${uid}`;
+                const chipsHtml = dalils.map(d => `
+                    <span class="inline-flex items-center gap-1.5 bg-paper dark:bg-neutral-900 border border-hairline dark:border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs">
+                        <span class="font-mono font-semibold text-neutral-500 text-[10px]">#${d.num}</span>
+                        <span class="arabic-title text-[13px] font-medium">${escapeHtml(d.kitab)}</span>
+                    </span>
+                `).join('');
+
+                html += `
+                    <div class="mt-3 rounded-xl border border-hairline dark:border-neutral-700 bg-canvas/70 dark:bg-neutral-800/40 overflow-hidden">
+                        <button type="button" onclick="toggleAccordion('${catatanId}', '${catatanChevId}')" class="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-neutral-100/70 dark:hover:bg-neutral-800 transition-colors">
+                            <span class="inline-flex items-center gap-2 text-xs font-semibold">
+                                <i class="fa-solid fa-scroll text-[11px] text-neutral-500"></i>
+                                Catatan Dalil
+                                <span class="font-mono text-[10px] font-medium bg-paper dark:bg-neutral-900 border border-hairline dark:border-neutral-700 px-2 py-0.5 rounded-full">${dalils.length} rujukan</span>
+                            </span>
+                            <i id="${catatanChevId}" class="fa-solid fa-chevron-down text-[10px] text-neutral-500 transition-transform duration-200 rotate-180"></i>
+                        </button>
+                        <div id="${catatanId}" class="px-3.5 pb-3 pt-1 flex flex-wrap gap-2">
+                            ${chipsHtml}
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (extraRefs.length > 0) {
+                const extraId = `extra-ref-${uid}`;
+                const extraChevId = `extra-chev-${uid}`;
+                const extraChipsHtml = extraRefs.map(r => `
+                    <span class="inline-flex items-center gap-1.5 bg-paper dark:bg-neutral-900 border border-hairline dark:border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-neutral-700 dark:text-neutral-300">
+                        <i class="fa-solid fa-book text-[10px] text-neutral-400"></i>
+                        <span class="arabic-title text-[13px]">${escapeHtml(r)}</span>
+                    </span>
+                `).join('');
+
+                html += `
+                    <div class="mt-2.5 rounded-xl border border-hairline dark:border-neutral-700 bg-paper dark:bg-neutral-900 overflow-hidden">
+                        <button type="button" onclick="toggleAccordion('${extraId}', '${extraChevId}')" class="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-neutral-50 dark:hover:bg-neutral-800/60 transition-colors">
+                            <span class="inline-flex items-center gap-2 text-xs font-semibold">
+                                <i class="fa-solid fa-layer-group text-[11px] text-neutral-500"></i>
+                                Referensi Tambahan
+                                <span class="font-mono text-[10px] font-medium bg-canvas dark:bg-neutral-800 border border-hairline dark:border-neutral-700 px-2 py-0.5 rounded-full">${extraRefs.length} kitab</span>
+                            </span>
+                            <i id="${extraChevId}" class="fa-solid fa-chevron-down text-[10px] text-neutral-500 transition-transform duration-200 rotate-180"></i>
+                        </button>
+                        <div id="${extraId}" class="px-3.5 pb-3 pt-1 flex flex-wrap gap-2">
+                            ${extraChipsHtml}
+                        </div>
+                    </div>
+                `;
+            }
+
+            return html;
+        }
+
+        function appendMessageElement(role, text, msgId = null) {
+            const row = document.createElement('div');
+            row.className = `flex w-full ${role === 'user' ? 'justify-end' : 'justify-start'}`;
+
+            if (role === 'user') {
+                row.innerHTML = `
+                    <div class="max-w-[85%] sm:max-w-[75%] bg-ink dark:bg-neutral-100 text-paper dark:text-ink px-4 py-2.5 rounded-2xl rounded-br-sm text-sm leading-relaxed whitespace-pre-wrap">${escapeHtml(text)}</div>
+                `;
+            } else {
+                const id = msgId || ('msg-' + Date.now() + '-' + Math.floor(Math.random() * 1000));
+                row.innerHTML = `
+                    <div class="w-full max-w-full sm:max-w-[95%] flex gap-3">
+                        <div class="w-7 h-7 rounded-lg bg-paper dark:bg-neutral-900 border border-hairline dark:border-neutral-800 flex items-center justify-center shrink-0 mt-0.5 no-print">
+                            <i class="fa-solid fa-scale-balanced text-[11px]"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div id="${id}" class="bg-paper dark:bg-neutral-900 border border-hairline dark:border-neutral-800 rounded-2xl rounded-tl-sm px-5 py-4 shadow-xs">
+                                ${formatAIResponse(text, id)}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                setTimeout(() => {
+                    const el = document.getElementById(id);
+                    if (el) el.dataset.raw = text;
+                }, 0);
+            }
+
+            messagesList.appendChild(row);
+            chatScrollArea.scrollTop = chatScrollArea.scrollHeight;
+        }
+
+        function renderMessages(messages) {
+            emptyState.classList.add('hidden');
+            messagesList.classList.remove('hidden');
+            messagesList.innerHTML = '';
+            messages.forEach(m => appendMessageElement(m.role, m.text));
+            chatScrollArea.scrollTop = chatScrollArea.scrollHeight;
+        }
+
+        function appendLoadingIndicator() {
+            const row = document.createElement('div');
+            row.id = 'loadingIndicator';
+            row.className = 'flex w-full justify-start';
+            row.innerHTML = `
+                <div class="flex gap-3 items-start">
+                    <div class="w-7 h-7 rounded-lg bg-paper dark:bg-neutral-900 border border-hairline dark:border-neutral-800 flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fa-solid fa-scale-balanced text-[11px]"></i>
+                    </div>
+                    <div class="bg-paper dark:bg-neutral-900 border border-hairline dark:border-neutral-800 rounded-2xl rounded-tl-sm px-4 py-3 flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-ink dark:bg-neutral-100 typing-dot"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-ink dark:bg-neutral-100 typing-dot"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-ink dark:bg-neutral-100 typing-dot"></span>
+                        <span class="text-xs text-neutral-500 ml-1.5">Mencari rujukan &amp; menyusun jawaban...</span>
+                    </div>
+                </div>
+            `;
+            messagesList.appendChild(row);
+            chatScrollArea.scrollTop = chatScrollArea.scrollHeight;
+        }
+
+        function buildSystemInstruction(mode, style, localContextText) {
+            const focusRules = {
+                "Umum": "Sajikan jawaban seimbang dengan bahasa santun dan mudah dipahami lintas topik hukum Islam maupun konteks umum.",
+                "Fikih Ibadah": "Fokuskan pembahasan pada bab thaharah, sholat, puasa, zakat, dan haji sesuai ketentuan fikih mu'tabar (terutama mazhab Syafi'i).",
+                "Muamalah": "Fokuskan pada keabsahan akad, rukun, syarat, serta unsur gharar/riba/fasid dalam transaksi modern maupun klasik.",
+                "Munakahat": "Fokuskan pada syarat sah nikah, wali, mahar, hak-kewajiban suami-istri, serta ketentuan talak/rujuk/iddah.",
+                "Bahtsul Masa'il": "Gunakan gaya musyawarah pesantren: tonjolkan taqrir status hukum, perbandingan pendapat (khilafiyah) antar-ulama/mazhab, qawa'id fiqhiyyah, dan ibarat kitab kuning.",
+                "Hukum Negara": "Pisahkan dengan tegas antara tinjauan hukum positif Indonesia dan tinjauan fikih Islam bila keduanya relevan."
+            };
+
+            const styleRule = style === 'Mendalam'
+                ? `MODE MENDALAM:
+- Berikan analisis menyeluruh dan terstruktur (sebab hukum/illat, syarat & pengecualian, khilafiyah ulama jika ada, dan relevansi konteksnya).
+- Sertakan 2 sampai 4 blok [DALIL] yang saling menguatkan (Al-Qur'an, Hadis, Qawa'id Fiqhiyyah, dan/atau Ibarat Kitab Kuning).
+- Sertakan [REFERENSI_TAMBAHAN] berisi 2–4 kitab penguat.`
+                : `MODE RINGKAS:
+- Berikan jawaban SANGAT PADAT, lugas, dan langsung ke inti hukum (maksimal 2–3 kalimat pada INTI_JAWABAN, tanpa uraian khilafiyah panjang).
+- Sertakan cukup 1 blok [DALIL] yang paling utama dan relevan.
+- Tidak perlu menambahkan [REFERENSI_TAMBAHAN] kecuali benar-benar penting.`;
+
+            return `Kamu adalah TanyaHukum AI, asisten ilmiah yang santun, tawadhu', dan objektif untuk membantu santri dan masyarakat umum mendiskusikan hukum Islam (fikih/bahtsul masa'il) dan hukum negara.
+
+Fokus aktif: ${mode}
+Panduan fokus: ${focusRules[mode] || focusRules["Umum"]}
+
+${styleRule}
+
+ATURAN WAJIB:
+1. Jawab dalam bahasa Indonesia yang santun dan mudah dipahami.
+2. DILARANG KERAS mengarang atau mencantumkan nomor halaman, nomor juz, jilid, penerbit, atau tahun cetakan kitab di mana pun.
+3. Jika ada KONTEKS WAJIB DARI BANK IBARAT LOKAL di bawah, kamu WAJIB mengutamakan dan memasukkannya sebagai salah satu blok [DALIL].
+4. Untuk pertanyaan hukum Islam / fikih / ibadah / muamalah / munakahat / bahtsul masa'il, gunakan format PERSIS berikut:
+
+STATUS_HUKUM: [status singkat, mis. Wajib / Sunnah / Mubah / Makruh / Haram / Khilafiyah]
+INTI_JAWABAN: [penjelasan sesuai mode ${style}]
+
+[DALIL]
+KITAB: [Nama Kitab - Bab/Fasal, TANPA nomor halaman atau juz]
+ARAB: [Teks Arab ibarat / ayat / hadis / kaidah fiqih]
+TERJEMAH: [Arti bahasa Indonesia]
+[/DALIL]
+
+[REFERENSI_TAMBAHAN]
+[daftar nama kitab penguat dipisah baris baru, tanpa nomor halaman]
+[/REFERENSI_TAMBAHAN]
+
+5. Jika pengguna meminta bedah tarkib / i'rab / nahwu-sharaf suatu ibarat, langsung jawab rapi dengan awalan INTI_JAWABAN: diikuti uraian kedudukan kata dan sharaf singkat.${localContextText}`;
+        }
+
+        chatForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const prompt = userInput.value.trim();
+            if (!prompt || isGenerating) return;
+
+            const mode = focusModeSelect.value;
+
+            if (!activeSessionId) {
+                const newId = 'sess-' + Date.now();
+                const shortTitle = prompt.length > 40 ? prompt.slice(0, 40) + '...' : prompt;
+                sessions.unshift({
+                    id: newId,
+                    title: shortTitle,
+                    mode: mode,
+                    messages: []
+                });
+                activeSessionId = newId;
+                emptyState.classList.add('hidden');
+                messagesList.classList.remove('hidden');
+            }
+
+            const session = sessions.find(s => s.id === activeSessionId);
+            session.mode = mode;
+            session.messages.push({ role: 'user', text: prompt });
+            saveJSON(STORAGE_KEY, sessions);
+            renderHistoryList(searchHistoryInput.value);
+
+            appendMessageElement('user', prompt);
+            userInput.value = '';
+            isGenerating = true;
+            updateInputUI();
+            appendLoadingIndicator();
+
+            // Cek kecocokan Bank Ibarat Lokal
+            const matchedIbarat = findRelevantIbarat(prompt);
+            let localContextText = '';
+            if (matchedIbarat.length > 0) {
+                localContextText = `\n\nKONTEKS WAJIB DARI BANK IBARAT LOKAL (UTAMAKAN DAN SERTAKAN DI BLOK [DALIL]):\n` +
+                    matchedIbarat.map((item, idx) =>
+                        `${idx + 1}. Kitab: ${item.kitab}\n   Status Hukum: ${item.statusHukum}\n   Arab: ${item.arab}\n   Terjemah: ${item.terjemah}`
+                    ).join('\n');
+            }
+
+            // Opsional: Ambil rujukan live dari shamela.ws via Google Apps Script
+            const syamilahUrl = getSyamilahUrl();
+            if (syamilahUrl && syamilahUrl.startsWith('http')) {
+                try {
+                    const sRes = await fetch(syamilahUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({ query: prompt })
+                    });
+                    const sData = await sRes.json();
+                    const shamelaText = sData?.snippet || sData?.answer || '';
+                    if (sData && sData.ok && shamelaText) {
+                        localContextText += `\n\nKONTEKS REFERENSI LIVE DARI MAKTABAH SYAMILAH (${sData.source_url || 'https://shamela.ws/'}):\n${shamelaText}`;
+                    }
+                } catch (e) {
+                    // Jika endpoint Syamilah gagal/timeout, lanjut memakai Gemini + Bank Ibarat lokal
+                }
+            }
+
+            const systemPrompt = buildSystemInstruction(mode, currentStyle, localContextText);
+            const generationConfig = currentStyle === 'Mendalam'
+                ? { temperature: 0.4, maxOutputTokens: 2800 }
+                : { temperature: 0.25, maxOutputTokens: 900 };
+
+            const apiContents = session.messages.map(m => ({
+                role: m.role === 'user' ? 'user' : 'model',
+                parts: [{ text: m.text }]
+            }));
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: apiContents,
+                        systemInstruction: { parts: [{ text: systemPrompt }] },
+                        generationConfig: generationConfig
+                    })
+                });
+
+                const data = await response.json();
+                document.getElementById('loadingIndicator')?.remove();
+
+                const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (reply) {
+                    session.messages.push({ role: 'model', text: reply });
+                    saveJSON(STORAGE_KEY, sessions);
+                    appendMessageElement('model', reply);
+                } else {
+                    appendMessageElement('model', 'Maaf, saya belum dapat memberikan jawaban saat ini. Silakan coba beberapa saat lagi.');
+                }
+            } catch (err) {
+                document.getElementById('loadingIndicator')?.remove();
+                appendMessageElement('model', 'Terjadi kendala koneksi ke layanan AI. Mohon periksa jaringan Anda lalu coba kembali.');
+            } finally {
+                isGenerating = false;
+                updateInputUI();
+                userInput.focus();
+            }
+        });
+
+        // Init App
+        renderRandomPrompts();
+        renderHistoryList();
+        renderBankList();
+    </script>
+</body>
+</html>
